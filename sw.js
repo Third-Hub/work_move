@@ -1,5 +1,5 @@
-// 업무이동 문구 v1.21 서비스워커: 화면은 네트워크 우선(업데이트 반영), 오프라인이면 저장본 사용
-const C='workmove-v1.21';
+// 업무이동 문구 v1.22 서비스워커: 화면은 네트워크 우선(업데이트 반영), 오프라인이면 저장본 사용
+const C='workmove-v1.22';
 const XLSX_URL='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
 const PRE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png',XLSX_URL];
 self.addEventListener('install',e=>{

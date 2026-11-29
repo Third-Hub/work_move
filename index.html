@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>업무이동 문구 v1.21</title>
+<title>업무이동 문구 v1.22</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2b6df6">
 <link rel="icon" href="icon-192.png">
@@ -29,11 +29,22 @@ textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;
 .mr input{flex:1;min-width:0}.mr button{width:auto;flex:0 0 56px;padding:10px 4px;background:var(--card);color:var(--fg);border:1px solid var(--bd)}.mr button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 #cat button{min-width:0;padding:8px 4px;font-size:14px}
 </style></head><body>
-<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><b>업무이동 문구</b><span style="color:var(--mu);font-size:13px">v1.21</span></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><b>업무이동 문구</b><span style="color:var(--mu);font-size:13px">v1.22</span></div>
 <button id="inst" class="s" hidden style="margin-bottom:8px">📲 홈 화면에 앱으로 설치</button>
 <div class="c"><h2>1. 월별 엑셀</h2>
 <input type="file" id="f" accept=".xlsx,.xlsm">
 <div id="fi" style="color:var(--mu);font-size:13px;margin:6px 0"></div>
+<div class="r" style="margin-bottom:8px"><button id="nb">☁ NAS에서 불러오기</button><button class="s" id="ns" style="flex:0 0 80px">설정</button></div>
+<div id="np" hidden style="margin-bottom:8px">
+<input id="na" placeholder="NAS 주소 (예: https://nas.example.com 또는 :포트)" autocapitalize="off" style="margin-bottom:8px">
+<div class="r"><input id="nu" placeholder="계정 ID" autocapitalize="off" autocomplete="username"><input id="nw" type="password" placeholder="비밀번호" autocomplete="current-password"></div>
+<input id="nd" placeholder="엑셀 폴더 경로 (예: /업무자료/월별)" autocapitalize="off" style="margin-bottom:8px">
+<label style="font-size:14px;display:block;margin-bottom:6px"><input type="checkbox" id="nsv" style="width:auto;margin-right:6px">비밀번호를 이 폰에 저장 (폰 분실 시 위험)</label>
+<label style="font-size:14px;display:block;margin-bottom:8px"><input type="checkbox" id="nau" style="width:auto;margin-right:6px">앱을 열 때 자동으로 NAS에서 갱신 (비밀번호 저장 시)</label>
+<div class="r"><button class="s" id="nt">연결 시험</button><button id="nok">저장</button></div>
+<div id="no" style="font-size:12px;color:var(--mu)"></div></div>
+<select id="nf" hidden style="margin-bottom:8px"></select>
+<div id="nst" style="white-space:pre-wrap;font-size:12px;color:var(--mu);margin-bottom:8px"></div>
 <div class="r"><select id="sh"></select><select id="nm"></select></div>
 <div class="r"><select id="nm2"></select><select id="car"></select></div>
 <div id="xr" class="r" hidden><input id="xi"><button id="xb" style="flex:0 0 80px">추가</button></div></div>
@@ -95,6 +106,7 @@ textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;
 <details style="margin-top:8px"><summary style="cursor:pointer;font-size:13px;color:var(--mu)">최근 기록 보기</summary><div id="lgl" style="font-size:12px;white-space:pre-wrap;margin-top:6px"></div></details>
 <button class="s" id="ld" style="margin-top:8px;font-size:13px;padding:6px">내보낸 기록 지우기</button></div>
 <details class="c"><summary style="cursor:pointer;color:var(--mu);font-size:13px">변경 내역</summary><div style="font-size:13px;color:var(--mu);margin-top:6px">
+<b>v1.22</b> NAS에서 엑셀 직접 불러오기(주소·계정·폴더 설정, 연결 시험, 최신 파일 자동 선택), 엑셀 불러온 시각 표시, 앱 재시작 후에도 파일 이름 표시<br>
 <b>v1.21</b> 화물 목록에 오늘 시트와 다음 날 시트의 화물건을 함께 표시(상차·도착 시각 포함), 엑셀 읽기 보강: 화물 표기가 차량·사람1·사람2 칸 어디에 있어도 인식, 사람 칸의 메모(혼자 먼저·영남지사·상차 시각 등)와 차량 칸의 글자를 인원·차량으로 읽지 않음<br>
 <b>v1.20</b> 마무리 선택을 2단계로(이동·출발 / 복귀 / 원흥 / 화물 / 직접), 원흥 상차 완료(다음 일정 시트의 위메이드 목록)·전달·하차, 화물 하차 완료(월별 화물건), 화물 칸을 인원으로 읽던 문제 수정, 새 버전 자동 반영<br>
 <b>v1.19</b> 복귀예정시간 문구 추가 (차량번호 + 복귀예정시간 ○시○○분입니다., 시각 ±10분 조절, 네비상 옵션)<br>
@@ -156,8 +168,8 @@ function parse(wb){
   Object.values(out).forEach(s=>s.rows.forEach(r=>{if(r.p[1]&&!known.has(r.p[1]))r.p[1]=''}));   // 사람2 칸의 메모는 인원에서 제외
   return out;
 }
-function load(db,label){
-  DB=db;LS('db2',db);$('fi').textContent=label?('불러온 파일: '+label):'';
+function load(db,label,keep){
+  DB=db;LS('db2',db);if(!keep)LS('dbT',Date.now());FL=label||'';LS('dbName',FL);fiAge();
   const ns=Object.keys(db);
   $('sh').innerHTML=ns.map(n=>`<option>${n}</option>`).join('');
   const d=new Date(),t=String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0');
@@ -473,7 +485,7 @@ function buildLog(fmt){
     const cols=['ts','t','sheet','date','name','name2','car','km','org','st','en','nx','text'],q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
     body='\ufeff'+[cols.join(',')].concat(L.map(e=>cols.map(c=>q(e[c])).join(','))).join('\r\n');type='text/csv';ext='csv';
   }else{
-    body=JSON.stringify({app:'업무이동 문구',version:'1.21',schema:1,name:me,month:ym,exported:stamp(),entries:L},null,1);type='application/json';ext='json';
+    body=JSON.stringify({app:'업무이동 문구',version:'1.22',schema:1,name:me,month:ym,exported:stamp(),entries:L},null,1);type='application/json';ext='json';
   }
   return{ym,body,type,fn:`업무로그_${me}_${ym}.${ext}`};
 }
@@ -504,6 +516,101 @@ $('ld').onclick=()=>{const L=LG('log')||[],n=L.filter(e=>e.x).length;
   if(!dtm){$('ld').textContent=`한 번 더 누르면 내보낸 ${n}건 삭제`;dtm=setTimeout(()=>{dtm=0;$('ld').textContent='내보낸 기록 지우기'},4000);return}
   clearTimeout(dtm);dtm=0;LS('log',L.filter(e=>!e.x));$('ld').textContent='내보낸 기록 지우기';lgUI();$('lgm').textContent='지웠습니다.'};
 lgUI();
+// ===== NAS 불러오기 =====
+var FL='',OLDW='',NL=[],nfName='';
+function fiAge(){
+  if(!FL){$('fi').textContent=OLDW.trim();return}
+  const t=LG('dbT')||0,m=t?Math.max(0,Math.round((Date.now()-t)/60000)):-1;
+  const a=m<0?'':` · 불러온 지 ${m<60?m+'분':Math.floor(m/60)+'시간'} 전${m>=720?' ⚠ 오래됨, 다시 불러오세요':''}`;
+  $('fi').textContent='불러온 파일: '+FL+a+OLDW;
+}
+setInterval(fiAge,60000);document.addEventListener('visibilitychange',fiAge);
+const fmtT=s=>{const d=new Date(s*1000),z=x=>String(x).padStart(2,'0');return `${z(d.getMonth()+1)}/${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`};
+const nasCfg=()=>Object.assign({a:'',u:'',d:'',sv:false,au:false,p:''},LG('nas')||{});
+const nasShow=t=>{$('nst').textContent=t};
+function nasFill(){const c=nasCfg();$('na').value=c.a;$('nu').value=c.u;$('nd').value=c.d;$('nsv').checked=c.sv;$('nau').checked=c.au;if(c.sv&&c.p)$('nw').value=c.p}
+function nasSave(){
+  let a=$('na').value.trim().replace(/\/+$/,'');if(a&&!/^https?:\/\//i.test(a))a='https://'+a;
+  const c={a,u:$('nu').value.trim(),d:$('nd').value.trim().replace(/\/+$/,''),sv:$('nsv').checked,au:$('nau').checked,p:''};
+  if(c.sv)c.p=$('nw').value;LS('nas',c);$('na').value=a;return c;
+}
+async function nf(url,opt){const ac=new AbortController(),t=setTimeout(()=>ac.abort(),20000);
+  try{return await fetch(url,Object.assign({signal:ac.signal,credentials:'omit',cache:'no-store'},opt||{}))}finally{clearTimeout(t)}}
+const AUTHERR={400:'아이디 또는 비밀번호가 맞지 않습니다',401:'비활성화된 계정입니다',402:'이 계정은 접근 권한이 없습니다',403:'2단계 인증 코드가 필요한 계정입니다 (공용 계정은 2단계 인증을 끄고 권한을 좁혀 쓰세요)',404:'2단계 인증에 실패했습니다',406:'2단계 인증이 강제된 계정입니다',407:'이 IP가 자동 차단되었습니다 (NAS 보안 설정 확인)',408:'비밀번호가 만료되었습니다',409:'비밀번호가 만료되었습니다',410:'비밀번호를 먼저 바꿔야 합니다'};
+const FSERR={102:'이 NAS에서 파일 API를 쓸 수 없습니다 (File Station 확인)',103:'지원하지 않는 요청입니다',104:'API 버전이 맞지 않습니다',105:'권한이 없습니다 (계정에 File Station 사용과 폴더 읽기 권한이 필요합니다)',106:'로그인 시간이 지났습니다',107:'다른 곳에서 로그인되어 끊겼습니다',119:'로그인 정보가 없습니다',407:'이 폴더/파일은 허용되지 않습니다',408:'폴더나 파일을 찾을 수 없습니다 (경로를 확인하세요)'};
+async function nasInfo(base){
+  const j=await (await nf(`${base}/webapi/query.cgi?api=SYNO.API.Info&version=1&method=query&query=SYNO.API.Auth,SYNO.FileStation.List,SYNO.FileStation.Download`)).json();
+  if(!j.success)throw new Error('NAS API 정보를 읽지 못했습니다');return j.data;
+}
+function need(info,n){if(!info[n])throw new Error(`NAS에서 ${n}를 쓸 수 없습니다 (File Station 설치·사용 여부 확인)`);return info[n]}
+async function nasLogin(base,info,u,p){
+  const a=need(info,'SYNO.API.Auth'),body=new URLSearchParams({api:'SYNO.API.Auth',version:String(Math.min(a.maxVersion,6)),method:'login',account:u,passwd:p,session:'FileStation',format:'sid'});
+  const j=await (await nf(`${base}/webapi/${a.path}`,{method:'POST',body})).json();
+  if(!j.success)throw new Error(AUTHERR[(j.error||{}).code]||`로그인 실패 (코드 ${(j.error||{}).code})`);return j.data.sid;
+}
+async function nasList(base,info,sid,dir){
+  const a=need(info,'SYNO.FileStation.List');
+  const go=async extra=>{const q=new URLSearchParams(Object.assign({api:'SYNO.FileStation.List',version:String(Math.min(a.maxVersion,2)),method:'list',folder_path:dir,pattern:'*.xlsx',filetype:'file',sort_by:'mtime',sort_direction:'desc',limit:'30',_sid:sid},extra));
+    return await (await nf(`${base}/webapi/${a.path}?${q}`)).json()};
+  let j=await go({additional:'["time"]'});
+  if(!j.success&&[101,400].includes((j.error||{}).code))j=await go({});
+  if(!j.success)throw new Error(FSERR[(j.error||{}).code]||`목록 오류 (코드 ${(j.error||{}).code})`);
+  return (j.data.files||[]).map(f=>({name:f.name,path:f.path,m:(f.additional&&f.additional.time&&f.additional.time.mtime)||0})).filter(f=>!/^~\$/.test(f.name));
+}
+async function nasGet(base,info,sid,path){
+  const a=need(info,'SYNO.FileStation.Download'),q=new URLSearchParams({api:'SYNO.FileStation.Download',version:String(Math.min(a.maxVersion,2)),method:'download',path,mode:'download',_sid:sid});
+  const r=await nf(`${base}/webapi/${a.path}?${q}`);
+  if(/json/.test(r.headers.get('content-type')||'')){const j=await r.json();throw new Error(FSERR[(j.error||{}).code]||`다운로드 오류 (코드 ${(j.error||{}).code})`)}
+  return await r.arrayBuffer();
+}
+async function nasLogout(base,info,sid){try{const a=info['SYNO.API.Auth'];await nf(`${base}/webapi/${a.path}?api=SYNO.API.Auth&version=1&method=logout&session=FileStation&_sid=${sid}`)}catch(e){}}
+async function nasErr(e,base){
+  if(e&&e.name==='AbortError')return '✗ 시간이 초과되었습니다. 주소와 네트워크를 확인하세요.';
+  if(e&&e.name==='TypeError'){
+    let reach=false;try{await nf(base+'/webapi/query.cgi?api=SYNO.API.Info&version=1&method=query&query=all',{mode:'no-cors'});reach=true}catch(x){}
+    return reach?`✗ NAS는 응답하지만 브라우저가 막고 있습니다 (CORS).\nNAS 관리자 설정에서 이 앱 주소(${location.origin})의 접근을 허용해야 합니다.`
+      :'✗ NAS에 연결하지 못했습니다. 주소·포트·https 인증서·방화벽·인터넷 연결을 확인하세요.';
+  }
+  return '✗ '+(e&&e.message?e.message:String(e));
+}
+async function nasLoad(silent){
+  const c=nasSave();
+  if(!c.a||!c.u||!c.d){$('np').hidden=false;nasShow('NAS 주소, 계정 ID, 폴더 경로를 입력하고 저장하세요.');return}
+  const pw=$('nw').value||c.p;
+  if(!pw){$('np').hidden=false;$('nw').focus();nasShow('비밀번호를 입력하세요.');return}
+  $('nb').disabled=true;let info,sid;
+  try{
+    nasShow('① NAS 확인 중…');info=await nasInfo(c.a);
+    nasShow('② 로그인 중…');sid=await nasLogin(c.a,info,c.u,pw);
+    nasShow('③ 엑셀 목록 확인 중…');const L=await nasList(c.a,info,sid,c.d);
+    if(!L.length)throw new Error(`폴더에 .xlsx 파일이 없습니다 (${c.d})`);
+    NL=L;let i=nfName?L.findIndex(f=>f.name===nfName):-1;if(i<0)i=0;
+    $('nf').innerHTML=L.map((f,k)=>`<option value="${k}">${f.name}${f.m?' · '+fmtT(f.m):''}</option>`).join('');$('nf').value=String(i);$('nf').hidden=L.length<2;
+    const f=L[i];nasShow('④ 내려받는 중… '+f.name);
+    const buf=await nasGet(c.a,info,sid,f.path);
+    load(parse(XLSX.read(buf,{type:'array'})),`${f.name} (NAS${f.m?' · 수정 '+fmtT(f.m):''})`);
+    nasShow(`✓ 불러왔습니다: ${f.name}${L.length>1?'\n(다른 파일은 위 목록에서 고르세요. 기본은 가장 최근에 수정된 파일입니다)':''}`);
+  }catch(e){nasShow(await nasErr(e,c.a))}
+  finally{if(sid)nasLogout(c.a,info,sid);$('nb').disabled=false}
+}
+async function nasTest(){
+  const c=nasSave();if(!c.a){nasShow('NAS 주소를 입력하세요.');return}
+  const out=[`앱 주소: ${location.origin}`];nasShow(out.join('\n')+'\n확인 중…');
+  let info,sid;
+  try{
+    info=await nasInfo(c.a);out.push('① 서버 응답·CORS: ✓');
+    out.push('② 필요한 API: '+['SYNO.API.Auth','SYNO.FileStation.List','SYNO.FileStation.Download'].map(n=>`${n.split('.').pop()} ${info[n]?'✓':'✗'}`).join(' · '));
+    const pw=$('nw').value||c.p;
+    if(c.u&&pw){sid=await nasLogin(c.a,info,c.u,pw);out.push('③ 로그인: ✓');
+      if(c.d){const L=await nasList(c.a,info,sid,c.d);out.push(`④ 폴더 확인: ✓ 엑셀 ${L.length}개${L[0]?' (최신: '+L[0].name+')':''}`)}}
+    else out.push('③ 로그인·폴더 확인은 계정 ID, 비밀번호, 폴더 경로를 넣으면 같이 시험합니다.');
+  }catch(e){out.push(await nasErr(e,c.a))}
+  finally{if(sid)nasLogout(c.a,info,sid)}
+  nasShow(out.join('\n'));
+}
+$('nb').onclick=()=>nasLoad();$('ns').onclick=()=>{$('np').hidden=!$('np').hidden};
+$('nok').onclick=()=>{nasSave();$('np').hidden=true;nasShow('저장했습니다.')};$('nt').onclick=nasTest;
+$('nf').onchange=()=>{nfName=(NL[+$('nf').value]||{}).name||'';nasLoad()};
 // ===== 앱 설치(PWA) =====
 var dip=null;
 function pw(){const m=!!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches),sw=!!(navigator.serviceWorker&&navigator.serviceWorker.controller);
@@ -518,8 +625,10 @@ if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){
 }
 pw();
 enOpts('복귀하겠습니다.');
-const saved=LG('db2');if(saved&&Object.keys(saved).length){load(saved,LG('dbName')||'');
-  const r0=(saved[Object.keys(saved)[0]].rows||[])[0];if(r0&&!('cm' in r0))$('fi').textContent+=' ⚠ 새 기능(원흥 상차·화물)을 쓰려면 엑셀을 다시 불러오세요';}
+const saved=LG('db2');if(saved&&Object.keys(saved).length){load(saved,LG('dbName')||'',true);
+  const r0=(saved[Object.keys(saved)[0]].rows||[])[0];if(r0&&!('cm' in r0)){OLDW=' ⚠ 새 기능(원흥 상차·화물)을 쓰려면 엑셀을 다시 불러오세요';fiAge()}}
+nasFill();$('no').textContent='이 앱 주소: '+location.origin;
+{const c0=nasCfg();if(c0.au&&c0.sv&&c0.p&&navigator.onLine)nasLoad(true)}
 const lk=LG('km');if(lk)$('km').placeholder='지난번 '+lk;
 tab(LG('tab')===2?2:1);
 </script></body></html>
