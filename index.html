@@ -196,12 +196,16 @@ function fillCar(sel){
 }
 function guess(t,e){return /회수/.test(t)?'회수 완료':/설치/.test(t)?'설치 완료':/전달/.test(t)?'전달 완료':/^AS/.test(e||'')?'AS 완료':'납품 완료'}
 function onName(){
-  const name=$('nm').value;LS('me',name);
+  const savedAuth=getAuth(),activeAuth=savedAuth&&(!savedAuth.expires_at||Date.parse(savedAuth.expires_at)>Date.now())?savedAuth:null;
+  const name=activeAuth?activeAuth.name:$('nm').value;
+  if(activeAuth)$('nm').value=name;
+  LS('me',name);
   const rows=cur().rows.filter(r=>r.p.includes(name));
   const o2=rows[0]?(rows[0].p[0]===name?rows[0].p[1]:rows[0].p[0]):'';fill2(names().includes(o2)?o2:'');
   const ov=(LG('cars')||{})[name],ro=(cur().roster.find(x=>x.name===name)||{}).car;
-  const c=(rows[0]&&rows[0].car)||ov||ro||'';
+  const c=activeAuth?activeAuth.car:((rows[0]&&rows[0].car)||ov||ro||'');
   fillCar(c?pad(String(c).replace(/\.0$/,'')):'');
+  if(activeAuth)$('car').value=activeAuth.car;
   fillSc();stops();
 }
 function fillSc(){const nm=$('nm').value,q=new Set();cur().rows.forEach(r=>r.p.forEach(x=>x&&x!==nm&&q.add(x)));
@@ -544,6 +548,7 @@ function setAuth(a){LS('wm_auth',a);$('authName').value=a.name;$('authCar').valu
 function applyIdentity(){const a=getAuth();if(!a)return;const name=a.name,car=a.car;
   if(!$('nm').querySelector(`option[value="${CSS.escape(name)}"]`))$('nm').add(new Option(name,name));$('nm').value=name;onName();
   if(!$('car').querySelector(`option[value="${CSS.escape(car)}"]`))$('car').add(new Option(car,car));$('car').value=car;
+  $('nm').disabled=true;$('car').disabled=true;
 }
 async function doAuth(action){
   const name=$('authName').value.trim(),car=$('authCar').value.trim(),pin=$('authPin').value.trim(),invite_code=$('authInvite').value.trim();
@@ -554,7 +559,7 @@ async function doAuth(action){
   finally{$('authLogin').disabled=$('authEnroll').disabled=false}
 }
 $('authLogin').onclick=()=>doAuth('auth_login');$('authEnroll').onclick=()=>doAuth('auth_enroll');
-$('authLogout').onclick=async()=>{const a=getAuth();if(!a){authMessage('로그인 상태가 아닙니다.');return}try{await apiJson('auth_logout')}catch(e){}LS('wm_auth',null);authMessage('로그아웃했습니다. 로컬에 아직 동기화되지 않은 기록은 기기에 남아 있습니다.')};
+$('authLogout').onclick=async()=>{const a=getAuth();if(!a){authMessage('로그인 상태가 아닙니다.');return}try{await apiJson('auth_logout')}catch(e){}LS('wm_auth',null);$('nm').disabled=false;$('car').disabled=false;authMessage('로그아웃했습니다. 로컬에 아직 동기화되지 않은 기록은 기기에 남아 있습니다.')};
 function queueRecord(op,entry){const q=LG('wm_outbox')||[];const a=getAuth();const uid=entry&&entry.uid?entry.uid:'';const name=(entry&&entry.name)||(a&&a.name)||$('nm').value;const car=(entry&&entry.car)||(a&&a.car)||$('car').value;if(!name||!car||name==='__new'||car==='__new')return;if(op==='upsert'&&uid){const i=q.findIndex(x=>x.op==='upsert'&&x.entry&&x.entry.uid===uid&&x.name===name&&x.car===car);if(i>=0)q.splice(i,1)}q.push({qid:makeUid(),op,uid,entry:entry?JSON.parse(JSON.stringify(entry)):null,name,car,at:Date.now()});LS('wm_outbox',q)}
 function renderRecordManager(){const box=$('recManager');if(!box)return;const a=getAuth();if(!a){box.textContent='서버 기록은 로그인 후 동기화됩니다. 이 기기의 기존 기록은 그대로 보존됩니다.';return}
   const L=(LG('log')||[]).filter(e=>e.name===a.name&&String(e.car||'')===String(a.car)).slice(-8).reverse();box.innerHTML='';
