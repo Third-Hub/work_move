@@ -203,8 +203,14 @@ function load(db,label,keep){
   DB=db;LS('db2',db);if(!keep)LS('dbT',Date.now());FL=label||'';LS('dbName',FL);fiAge();
   const ns=Object.keys(db);
   $('sh').innerHTML=ns.map(n=>`<option>${n}</option>`).join('');
-  const d=new Date(),t=String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0');
-  $('sh').value=ns.includes(t)?t:ns[0];
+  const d=nextWorkday(),t=String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0');
+  let target=ns.includes(t)?t:'';
+  if(!target){
+    const want=d.getMonth()*100+d.getDate();
+    const future=ns.map(n=>({n,m:n.match(/^(\d{1,2})\.(\d{1,2})$/)})).filter(x=>x.m).map(x=>({n:x.n,key:+x.m[1]*100+(+x.m[2])})).filter(x=>x.key>=want).sort((a,b)=>a.key-b.key);
+    target=future.length?future[0].n:ns[0];
+  }
+  $('sh').value=target;
   fillNames();
 }
 const cur=()=>DB[$('sh').value]||{rows:[],roster:[]};
