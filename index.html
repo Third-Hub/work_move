@@ -167,7 +167,7 @@ function parse(wb){
   const holidaySheet=wb.Sheets['공휴일'];
   if(holidaySheet){
     const hr=XLSX.utils.decode_range(holidaySheet['!ref']||'A1'),days=[];
-    for(let r=1;r<=Math.min(hr.e.r,100);r++){
+    for(let r=1;r<=Math.min(hr.e.r,99);r++){
       const cell=holidaySheet[XLSX.utils.encode_cell({r,c:0})],key=holidayKey(cell&&cell.v);
       if(key)days.push(key);
     }
