@@ -1,7 +1,7 @@
 {
   "name": "업무이동 문구",
   "short_name": "업무이동",
-  "description": "업무이동·원가산정 문구 생성",
+  "description": "업무이동·일정·기록·원가산정 오프라인 앱",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
