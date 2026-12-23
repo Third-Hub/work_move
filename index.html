@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>업무이동 문구 v2.2</title>
+<title>업무이동 문구 v2.3</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2b6df6">
 <link rel="icon" href="icon-192.png">
@@ -29,7 +29,7 @@ textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;
 .mr input{flex:1;min-width:0}.mr button{width:auto;flex:0 0 56px;padding:10px 4px;background:var(--card);color:var(--fg);border:1px solid var(--bd)}.mr button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 #cat button{min-width:0;padding:8px 4px;font-size:14px}
 </style></head><body>
-<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><b>업무이동 문구</b><span style="color:var(--mu);font-size:13px">v2.2</span></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><b>업무이동 문구</b><span style="color:var(--mu);font-size:13px">v2.3</span></div>
 <button id="inst" class="s" hidden style="margin-bottom:8px">📲 홈 화면에 앱으로 설치</button>
 <div class="c" id="authPanel"><h2>사용자 인증 · 서버 기록 동기화</h2>
 <div class="r"><input id="authName" placeholder="담당자 이름" autocomplete="name"><input id="authCar" placeholder="차량번호" inputmode="numeric"></div>
@@ -46,6 +46,7 @@ textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;
 <div class="r"><select id="nm2"></select><select id="car"></select></div>
 <div id="xr" class="r" hidden><input id="xi"><button id="xb" style="flex:0 0 80px">추가</button></div></div>
 
+<div class="c"><h2>조회 기준 (업무이동 · 원가산정 공통)</h2><div class="sg" id="qday"><button type="button" data-offset="0" class="on">오늘</button><button type="button" data-offset="1">영업일 +1</button><button type="button" data-offset="2">영업일 +2</button><button type="button" data-offset="3">영업일 +3</button><button type="button" data-offset="4">영업일 +4</button><button type="button" data-offset="5">영업일 +5</button></div><div id="qdayLabel" style="font-size:12px;color:var(--mu)">공통 조회일: 오늘</div></div>
 <div class="tabs"><button id="t1" class="on">업무이동</button><button id="t2">원가산정</button></div>
 <div id="p1">
 <div class="c"><h2>2. 방금 끝낸 곳 (▲▼ 순서 변경)</h2><select id="sc" style="margin-bottom:8px"></select><div id="ls"></div>
@@ -104,7 +105,8 @@ textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;
 <details style="margin-top:8px"><summary style="cursor:pointer;font-size:13px;color:var(--mu)">최근 기록 보기</summary><div id="lgl" style="font-size:12px;white-space:pre-wrap;margin-top:6px"></div></details>
 <button class="s" id="ld" style="margin-top:8px;font-size:13px;padding:6px">내보낸 기록 지우기</button></div>
 <details class="c"><summary style="cursor:pointer;color:var(--mu);font-size:13px">변경 내역</summary><div style="font-size:13px;color:var(--mu);margin-top:6px">
-<b>v2.2</b> 원가산정 날짜 기본값을 다음 영업일로 자동 설정(주말 및 엑셀 공휴일 시트 반영)<br>
+<b>v2.3</b> 업무이동·원가산정 공통 조회 기준(오늘/영업일 +N) 추가, 기본 날짜는 오늘로 고정<br>
+<b>v2.2</b> 엑셀 공휴일 시트를 이용한 영업일 계산 기능 추가<br>
 <b>v2.1</b> GitHub Pages 배포, NAS PIN 인증, 사용자별 JSON 기록 동기화 및 오프라인 대기열 추가<br>
 <b>v2.0</b> NAS 접속 설정 제거, 서버 측 공용 계정 자동 인증 방식으로 변경 준비<br>
 <b>v1.22</b> NAS에서 엑셀 직접 불러오기(주소·계정·폴더 설정, 연결 시험, 최신 파일 자동 선택), 엑셀 불러온 시각 표시, 앱 재시작 후에도 파일 이름 표시<br>
@@ -162,6 +164,15 @@ function nextWorkday(base=new Date()){
   return d;
 }
 
+var queryOffset=0;
+function queryDate(){let d=new Date();d.setHours(0,0,0,0);for(let i=0;i<queryOffset;i++)d=nextWorkday(d);return d}
+function sheetForDate(d){
+  const ns=Object.keys(DB),t=String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0');
+  if(ns.includes(t))return t;
+  const want=d.getMonth()*100+d.getDate();
+  const future=ns.map(n=>({n,m:n.match(/^(\d{1,2})\.(\d{1,2})$/)})).filter(x=>x.m).map(x=>({n:x.n,key:+x.m[1]*100+(+x.m[2])})).filter(x=>x.key>=want).sort((a,b)=>a.key-b.key);
+  return future.length?future[0].n:(ns[0]||'');
+}
 function parse(wb){
   const out={};
   const holidaySheet=wb.Sheets['공휴일'];
@@ -203,13 +214,7 @@ function load(db,label,keep){
   DB=db;LS('db2',db);if(!keep)LS('dbT',Date.now());FL=label||'';LS('dbName',FL);fiAge();
   const ns=Object.keys(db);
   $('sh').innerHTML=ns.map(n=>`<option>${n}</option>`).join('');
-  const d=nextWorkday(),t=String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0');
-  let target=ns.includes(t)?t:'';
-  if(!target){
-    const want=d.getMonth()*100+d.getDate();
-    const future=ns.map(n=>({n,m:n.match(/^(\d{1,2})\.(\d{1,2})$/)})).filter(x=>x.m).map(x=>({n:x.n,key:+x.m[1]*100+(+x.m[2])})).filter(x=>x.key>=want).sort((a,b)=>a.key-b.key);
-    target=future.length?future[0].n:ns[0];
-  }
+  const target=sheetForDate(queryDate());
   $('sh').value=target;
   fillNames();
 }
@@ -299,7 +304,7 @@ function enOpts(sel){
 }
 function prep(){const e=$('en').value;if(e==='원흥상차')buildWm();else if(e==='화물하차')buildCg()}
 const vv=k=>{const[m,d]=k.split('.').map(Number);return m*100+d};
-function nextSheet(){const n=new Date(),t=(n.getMonth()+1)*100+n.getDate(),c=Object.keys(DB).filter(k=>vv(k)>t).sort((a,b)=>vv(a)-vv(b));return c[0]||$('sh').value}
+function nextSheet(){const n=queryDate(),t=(n.getMonth()+1)*100+n.getDate(),c=Object.keys(DB).filter(k=>vv(k)>t).sort((a,b)=>vv(a)-vv(b));return c[0]||$('sh').value}
 function wmItems(sheet){
   const out=[];((DB[sheet]||{rows:[]}).rows).filter(r=>r.org&&/위메이드/.test(r.org)).forEach(r=>{
     const l=out[out.length-1],g=l&&l.raw===r.org?l:(out.push({raw:r.org,it:[],st:0}),out[out.length-1]);
@@ -485,10 +490,20 @@ function comp(){
   const d=$('cd').value.trim();$('co').value=(d?d+'\n':'')+out.join('\n\n');
 }
 function syncCost(){
-  if(!dT){const d=nextWorkday();$('cd').value=String(d.getMonth()+1).padStart(2,'0')+'/'+String(d.getDate()).padStart(2,'0')}
+  if(!dT){const d=queryDate();$('cd').value=String(d.getMonth()+1).padStart(2,'0')+'/'+String(d.getDate()).padStart(2,'0')}
   B.forEach((b,i)=>{if(b.dirty)return;if(i===0)b.loc=ST[idx]?ST[idx].org:'';const n=dp();ML.forEach(([k])=>b.m[k].n=n);b.hn=n});
   bLoad();bt();comp();
 }
+function applyQueryOffset(n){
+  queryOffset=n;dT=false;
+  const d=queryDate(),target=sheetForDate(d);
+  if(target&&$('sh').value!==target){$('sh').value=target;fillNames()}
+  $('qday').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.offset===n));
+  $('qdayLabel').textContent='공통 조회일: '+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0')+' · '+(n===0?'오늘':'영업일 +'+n);
+  wsT=false;if(['원흥상차','화물하차'].includes($('en').value))prep();
+  syncCost();
+}
+$('qday').querySelectorAll('button').forEach(b=>b.onclick=()=>applyQueryOffset(+b.dataset.offset));
 function tab(n){$('p1').hidden=n!==1;$('p2').hidden=n!==2;$('t1').classList.toggle('on',n===1);$('t2').classList.toggle('on',n===2);LS('tab',n);if(n===2)syncCost()}
 $('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);
 ['cd','cl','ho','hn','yk',...F,...ML.flatMap(([k])=>['n_'+k,'x_'+k])].forEach(i=>$(i).oninput=$(i).onchange=()=>{
@@ -526,7 +541,7 @@ function buildLog(fmt){
     const cols=['ts','t','sheet','date','name','name2','car','km','org','st','en','nx','text'],q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
     body='\ufeff'+[cols.join(',')].concat(L.map(e=>cols.map(c=>q(e[c])).join(','))).join('\r\n');type='text/csv';ext='csv';
   }else{
-    body=JSON.stringify({app:'업무이동 문구',version:'2.2',schema:1,name:me,month:ym,exported:stamp(),entries:L},null,1);type='application/json';ext='json';
+    body=JSON.stringify({app:'업무이동 문구',version:'2.3',schema:1,name:me,month:ym,exported:stamp(),entries:L},null,1);type='application/json';ext='json';
   }
   return{ym,body,type,fn:`업무로그_${me}_${ym}.${ext}`};
 }
@@ -655,5 +670,6 @@ const saved=LG('db2');if(saved&&Object.keys(saved).length){load(saved,LG('dbName
 try{localStorage.removeItem('nas')}catch(e){}
 const savedAuth=getAuth();if(savedAuth){$('authName').value=savedAuth.name||'';$('authCar').value=savedAuth.car||'';if(savedAuth.expires_at&&Date.parse(savedAuth.expires_at)>Date.now()){authMessage(`저장된 인증: ${savedAuth.name} · ${savedAuth.car}`);applyIdentity();if(navigator.onLine){nasLoad(true);syncRecords()}}else authMessage('로그인 시간이 만료되었습니다. PIN으로 다시 로그인하세요. 로컬 작업은 계속 가능합니다.')}else if(navigator.onLine)nasShow('로그인 후 NAS에서 최신 업무자료를 불러올 수 있습니다.');else nasShow('오프라인입니다. 마지막으로 내려받은 자료를 사용합니다.');
 const lk=LG('km');if(lk)$('km').placeholder='지난번 '+lk;
+applyQueryOffset(0);
 tab(LG('tab')===2?2:1);
 </script></body></html>
