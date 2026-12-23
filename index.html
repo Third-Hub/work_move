@@ -24,7 +24,7 @@ button{background:var(--ac);color:#fff;border:0;font-weight:600}button.s{backgro
 textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;align-items:center}.hl{border-color:var(--ac)!important;color:var(--ac)!important}.mv{width:auto;padding:4px 10px;display:inline-block;margin:6px 6px 0 0;font-size:14px;background:var(--bg);color:var(--fg);border:1px solid var(--bd)}#m{color:var(--mu);font-size:13px}
 .tabs{display:flex;gap:6px;position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0;margin-bottom:6px}
 .tabs button{background:var(--card);color:var(--fg);border:1px solid var(--bd)}.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
-.authCompact{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--mu)}.authCompact button{width:auto;flex:0 0 auto;padding:6px 10px;font-size:12px}.qnav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px}.qnav button{width:42px;height:40px;flex:0 0 42px;padding:0;font-size:24px;background:var(--card);color:var(--fg);border:1px solid var(--bd)}.qdate{flex:1;text-align:center}.qdate b{display:block;font-size:17px}.qdate small{display:block;color:var(--mu);font-size:11px}
+.authCompact{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--mu)}.authCompact button{width:auto;flex:0 0 auto;padding:6px 10px;font-size:12px}.qnav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px}.qnav button{width:34px;height:32px;flex:0 0 34px;padding:0;font-size:20px;background:var(--card);color:var(--fg);border:1px solid var(--bd)}.qdate{flex:1;text-align:center;min-width:0}.qdate b{display:block;font-size:14px;white-space:nowrap}.qdate small{display:block;color:var(--mu);font-size:11px}.profileRow{display:flex;gap:5px}.profileRow select{flex:1 1 0;min-width:0;padding:9px 3px;font-size:12px}
 .mr{display:flex;gap:8px;align-items:center;margin-bottom:8px}.mr>b{flex:0 0 40px}
 .mr input{flex:1;min-width:0}.mr button{width:auto;flex:0 0 56px;padding:10px 4px;background:var(--card);color:var(--fg);border:1px solid var(--bd)}.mr button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 #cat button{min-width:0;padding:8px 4px;font-size:14px}
@@ -39,15 +39,13 @@ textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;
 <div class="r"><input id="authInvite" placeholder="최초 등록코드 (처음 한 번만)"><button class="s" id="authEnroll">최초 PIN 등록</button></div>
 <div class="r"><button class="s" id="authLogout">로그아웃</button></div>
 <div id="authStatus" style="font-size:12px;color:var(--mu)">온라인 최초 사용 시 이름·차량번호를 관리자에게 등록한 뒤 PIN을 설정하세요. NAS가 연결되지 않아도 저장된 앱과 자료는 계속 사용할 수 있습니다.</div></div></div>
-<div class="c"><h2>1. 월별 엑셀</h2>
+<div class="c">
+<div class="rw" style="align-items:center;margin-bottom:8px"><h2 style="margin:0">1. 월별 엑셀</h2><div class="qnav" style="padding:0;gap:5px;flex:0 0 auto"><button type="button" id="qdayPrev" aria-label="이전 영업일">−</button><div class="qdate"><b id="qdayLabel">오늘</b></div><button type="button" id="qdayNext" aria-label="다음 영업일">＋</button></div></div>
 <div class="r fileRow"><input type="file" id="f" accept=".xlsx,.xlsm"><button id="nb" class="s" style="flex:0 0 auto;width:auto;white-space:nowrap;padding:10px 12px">↻ 최신 자료 갱신</button></div>
 <div id="fi" style="color:var(--mu);font-size:13px;margin:6px 0"></div>
 <div id="nst" role="status" aria-live="polite" style="white-space:pre-wrap;font-size:12px;color:var(--mu);margin-bottom:8px">서버 자료를 자동으로 확인합니다.</div>
-<div class="r"><select id="sh"></select><select id="nm"></select></div>
-<div class="r"><select id="nm2"></select><select id="car"></select></div>
+<div class="r profileRow"><select id="sh" aria-label="월별 자료"></select><select id="nm" aria-label="이름"></select><select id="nm2" aria-label="두 번째 이름"></select><select id="car" aria-label="차량번호"></select></div>
 <div id="xr" class="r" hidden><input id="xi"><button id="xb" style="flex:0 0 80px">추가</button></div></div>
-
-<div class="c qnav"><button type="button" id="qdayPrev" aria-label="이전 영업일">−</button><div class="qdate"><b id="qdayLabel">오늘</b><small>업무이동 · 원가산정 공통 조회일</small></div><button type="button" id="qdayNext" aria-label="다음 영업일">＋</button></div>
 <div class="tabs"><button id="t1" class="on">업무이동</button><button id="t2">원가산정</button></div>
 <div id="p1">
 <div class="c"><h2>2. 방금 끝낸 곳 (▲▼ 순서 변경)</h2><select id="sc" style="margin-bottom:8px"></select><div id="ls"></div>
@@ -238,7 +236,7 @@ function fillCar(sel){
   cur().roster.forEach(x=>x.car&&m.set(pad(x.car),x.name));
   cur().rows.forEach(r=>{if(r.car){const c=pad(r.car);if(!m.get(c))m.set(c,r.p[0])}});
   if(sel&&!m.has(sel))m.set(sel,'');
-  $('car').innerHTML=[...m].map(([c,o])=>`<option value="${c}">${c}${o?'  ('+o+')':''}</option>`).join('')+NEW;
+  $('car').innerHTML=[...m].map(([c,o])=>`<option value="${c}">${c}</option>`).join('')+NEW;
   if(sel)$('car').value=sel;
 }
 function guess(t,e){return /회수/.test(t)?'회수 완료':/설치/.test(t)?'설치 완료':/전달/.test(t)?'전달 완료':/^AS/.test(e||'')?'AS 완료':'납품 완료'}
@@ -615,8 +613,9 @@ async function apiJson(action,data={}){
   let j={};try{j=await r.json()}catch(e){}
   if(!r.ok||!j.success)throw new Error(j.message||('서버 오류 (HTTP '+r.status+')'));return j;
 }
-function renderAuthUI(){const a=getAuth(),valid=!!(a&&a.token&&a.expires_at&&Date.parse(a.expires_at)>Date.now());$('authFields').hidden=valid;$('authCompact').hidden=!valid;if(valid)$('authCompactStatus').textContent=`로그인 확인됨 · ${a.name} · ${a.car}`;}
-function setAuth(a){LS('wm_auth',a);$('authName').value=a.name;$('authCar').value=a.car;$('authPin').value='';renderAuthUI();authMessage(`인증됨: ${a.name} · ${a.car} / 서버 기록 동기화 대기`)}
+let authExpanded=false;
+function renderAuthUI(){const a=getAuth(),valid=!!(a&&a.token&&a.expires_at&&Date.parse(a.expires_at)>Date.now());$('authCompact').hidden=!valid;$('authFields').hidden=valid&&!authExpanded;if(valid){$('authCompactStatus').textContent=`로그인 확인됨 · ${a.name} · ${a.car}`;$('authChange').textContent=authExpanded?'닫기':'계정 변경';}else authExpanded=false;}
+function setAuth(a){LS('wm_auth',a);authExpanded=false;$('authName').value=a.name;$('authCar').value=a.car;$('authPin').value='';renderAuthUI();authMessage(`인증됨: ${a.name} · ${a.car} / 서버 기록 동기화 대기`)}
 function applyIdentity(){const a=getAuth();if(!a)return;const name=a.name,car=a.car;
   if(!$('nm').querySelector(`option[value="${CSS.escape(name)}"]`))$('nm').add(new Option(name,name));$('nm').value=name;onName();
   if(!$('car').querySelector(`option[value="${CSS.escape(car)}"]`))$('car').add(new Option(car,car));$('car').value=car;
@@ -630,8 +629,8 @@ async function doAuth(action){
   finally{$('authLogin').disabled=$('authEnroll').disabled=false}
 }
 $('authLogin').onclick=()=>doAuth('auth_login');$('authEnroll').onclick=()=>doAuth('auth_enroll');
-async function doLogout(){const a=getAuth();if(a){try{await apiJson('auth_logout')}catch(e){}}LS('wm_auth',null);$('authPin').value='';$('authInvite').value='';renderAuthUI();authMessage('로그아웃했습니다. 로컬에 아직 동기화되지 않은 기록은 기기에 남아 있습니다.')}
-$('authLogout').onclick=doLogout;$('authChange').onclick=doLogout;
+async function doLogout(){const a=getAuth();if(a){try{await apiJson('auth_logout')}catch(e){}}LS('wm_auth',null);authExpanded=false;$('authPin').value='';$('authInvite').value='';renderAuthUI();authMessage('로그아웃했습니다. 로컬에 아직 동기화되지 않은 기록은 기기에 남아 있습니다.')}
+$('authLogout').onclick=doLogout;$('authChange').onclick=()=>{if(!getAuth())return;authExpanded=!authExpanded;renderAuthUI();if(authExpanded)$('authName').focus()};
 function queueRecord(op,entry){const q=LG('wm_outbox')||[];const a=getAuth();const uid=entry&&entry.uid?entry.uid:'';const name=(entry&&entry.name)||(a&&a.name)||$('nm').value;const car=(entry&&entry.car)||(a&&a.car)||$('car').value;if(!name||!car||name==='__new'||car==='__new')return;if(op==='upsert'&&uid){const i=q.findIndex(x=>x.op==='upsert'&&x.entry&&x.entry.uid===uid&&x.name===name&&x.car===car);if(i>=0)q.splice(i,1)}q.push({qid:makeUid(),op,uid,entry:entry?JSON.parse(JSON.stringify(entry)):null,name,car,at:Date.now()});LS('wm_outbox',q)}
 function renderRecordManager(){const box=$('recManager');if(!box)return;const a=getAuth();if(!a){box.textContent='서버 기록은 로그인 후 동기화됩니다. 이 기기의 기존 기록은 그대로 보존됩니다.';return}
   const L=(LG('log')||[]).filter(e=>e.name===a.name&&String(e.car||'')===String(a.car)).slice(-8).reverse();box.innerHTML='';
