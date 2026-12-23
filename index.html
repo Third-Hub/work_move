@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>업무이동 문구 v2.4</title>
+<title>업무이동 문구 v2.4.1</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2b6df6">
 <link rel="icon" href="icon-192.png">
@@ -24,19 +24,21 @@ button{background:var(--ac);color:#fff;border:0;font-weight:600}button.s{backgro
 textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;align-items:center}.hl{border-color:var(--ac)!important;color:var(--ac)!important}.mv{width:auto;padding:4px 10px;display:inline-block;margin:6px 6px 0 0;font-size:14px;background:var(--bg);color:var(--fg);border:1px solid var(--bd)}#m{color:var(--mu);font-size:13px}
 .tabs{display:flex;gap:6px;position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0;margin-bottom:6px}
 .tabs button{background:var(--card);color:var(--fg);border:1px solid var(--bd)}.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
-.qnav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px}.qnav button{width:42px;height:40px;flex:0 0 42px;padding:0;font-size:24px;background:var(--card);color:var(--fg);border:1px solid var(--bd)}.qdate{flex:1;text-align:center}.qdate b{display:block;font-size:17px}.qdate small{display:block;color:var(--mu);font-size:11px}
+.authCompact{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--mu)}.authCompact button{width:auto;flex:0 0 auto;padding:6px 10px;font-size:12px}.qnav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px}.qnav button{width:42px;height:40px;flex:0 0 42px;padding:0;font-size:24px;background:var(--card);color:var(--fg);border:1px solid var(--bd)}.qdate{flex:1;text-align:center}.qdate b{display:block;font-size:17px}.qdate small{display:block;color:var(--mu);font-size:11px}
 .mr{display:flex;gap:8px;align-items:center;margin-bottom:8px}.mr>b{flex:0 0 40px}
 .mr input{flex:1;min-width:0}.mr button{width:auto;flex:0 0 56px;padding:10px 4px;background:var(--card);color:var(--fg);border:1px solid var(--bd)}.mr button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 #cat button{min-width:0;padding:8px 4px;font-size:14px}
 </style></head><body>
-<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><b>업무이동 문구</b><span style="color:var(--mu);font-size:13px">v2.3</span></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><b>업무이동 문구</b><span style="color:var(--mu);font-size:13px">v2.4.1</span></div>
 <button id="inst" class="s" hidden style="margin-bottom:8px">📲 홈 화면에 앱으로 설치</button>
-<div class="c" id="authPanel"><h2>사용자 인증 · 서버 기록 동기화</h2>
+<div class="c" id="authPanel">
+<div id="authCompact" class="authCompact" hidden><span id="authCompactStatus">로그인 확인됨</span><button type="button" class="s" id="authChange">계정 변경</button></div>
+<div id="authFields"><h2>사용자 인증 · 서버 기록 동기화</h2>
 <div class="r"><input id="authName" placeholder="담당자 이름" autocomplete="name"><input id="authCar" placeholder="차량번호" inputmode="numeric"></div>
 <div class="r"><input id="authPin" type="password" inputmode="numeric" maxlength="6" placeholder="개인 PIN 6자리" autocomplete="current-password"><button id="authLogin">로그인</button></div>
 <div class="r"><input id="authInvite" placeholder="최초 등록코드 (처음 한 번만)"><button class="s" id="authEnroll">최초 PIN 등록</button></div>
 <div class="r"><button class="s" id="authLogout">로그아웃</button></div>
-<div id="authStatus" style="font-size:12px;color:var(--mu)">온라인 최초 사용 시 이름·차량번호를 관리자에게 등록한 뒤 PIN을 설정하세요. NAS가 연결되지 않아도 저장된 앱과 자료는 계속 사용할 수 있습니다.</div></div>
+<div id="authStatus" style="font-size:12px;color:var(--mu)">온라인 최초 사용 시 이름·차량번호를 관리자에게 등록한 뒤 PIN을 설정하세요. NAS가 연결되지 않아도 저장된 앱과 자료는 계속 사용할 수 있습니다.</div></div></div>
 <div class="c"><h2>1. 월별 엑셀</h2>
 <input type="file" id="f" accept=".xlsx,.xlsm">
 <div id="fi" style="color:var(--mu);font-size:13px;margin:6px 0"></div>
@@ -585,14 +587,15 @@ function fiAge(){
 setInterval(fiAge,60000);document.addEventListener('visibilitychange',fiAge);
 const nasShow=t=>{$('nst').textContent=t};
 // GitHub Pages frontend calls the NAS API cross-origin. No NAS credentials or PIN are stored here.
-function authMessage(t){$('authStatus').textContent=t}
+function authMessage(t){$('authStatus').textContent=t;const s=$('authCompactStatus');if(s&&getAuth())s.textContent=t}
 async function apiJson(action,data={}){
   const a=getAuth(),headers={'Content-Type':'application/json'};if(a&&a.token)headers.Authorization='Bearer '+a.token;
   const r=await fetch(API_URL,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',headers,body:JSON.stringify({action,...data})});
   let j={};try{j=await r.json()}catch(e){}
   if(!r.ok||!j.success)throw new Error(j.message||('서버 오류 (HTTP '+r.status+')'));return j;
 }
-function setAuth(a){LS('wm_auth',a);$('authName').value=a.name;$('authCar').value=a.car;$('authPin').value='';authMessage(`인증됨: ${a.name} · ${a.car} / 서버 기록 동기화 대기`)}
+function renderAuthUI(){const a=getAuth(),valid=!!(a&&a.token&&a.expires_at&&Date.parse(a.expires_at)>Date.now());$('authFields').hidden=valid;$('authCompact').hidden=!valid;if(valid)$('authCompactStatus').textContent=`로그인 확인됨 · ${a.name} · ${a.car}`;}
+function setAuth(a){LS('wm_auth',a);$('authName').value=a.name;$('authCar').value=a.car;$('authPin').value='';renderAuthUI();authMessage(`인증됨: ${a.name} · ${a.car} / 서버 기록 동기화 대기`)}
 function applyIdentity(){const a=getAuth();if(!a)return;const name=a.name,car=a.car;
   if(!$('nm').querySelector(`option[value="${CSS.escape(name)}"]`))$('nm').add(new Option(name,name));$('nm').value=name;onName();
   if(!$('car').querySelector(`option[value="${CSS.escape(car)}"]`))$('car').add(new Option(car,car));$('car').value=car;
@@ -606,7 +609,8 @@ async function doAuth(action){
   finally{$('authLogin').disabled=$('authEnroll').disabled=false}
 }
 $('authLogin').onclick=()=>doAuth('auth_login');$('authEnroll').onclick=()=>doAuth('auth_enroll');
-$('authLogout').onclick=async()=>{const a=getAuth();if(!a){authMessage('로그인 상태가 아닙니다.');return}try{await apiJson('auth_logout')}catch(e){}LS('wm_auth',null);authMessage('로그아웃했습니다. 로컬에 아직 동기화되지 않은 기록은 기기에 남아 있습니다.')};
+async function doLogout(){const a=getAuth();if(a){try{await apiJson('auth_logout')}catch(e){}}LS('wm_auth',null);$('authPin').value='';$('authInvite').value='';renderAuthUI();authMessage('로그아웃했습니다. 로컬에 아직 동기화되지 않은 기록은 기기에 남아 있습니다.')}
+$('authLogout').onclick=doLogout;$('authChange').onclick=doLogout;
 function queueRecord(op,entry){const q=LG('wm_outbox')||[];const a=getAuth();const uid=entry&&entry.uid?entry.uid:'';const name=(entry&&entry.name)||(a&&a.name)||$('nm').value;const car=(entry&&entry.car)||(a&&a.car)||$('car').value;if(!name||!car||name==='__new'||car==='__new')return;if(op==='upsert'&&uid){const i=q.findIndex(x=>x.op==='upsert'&&x.entry&&x.entry.uid===uid&&x.name===name&&x.car===car);if(i>=0)q.splice(i,1)}q.push({qid:makeUid(),op,uid,entry:entry?JSON.parse(JSON.stringify(entry)):null,name,car,at:Date.now()});LS('wm_outbox',q)}
 function renderRecordManager(){const box=$('recManager');if(!box)return;const a=getAuth();if(!a){box.textContent='서버 기록은 로그인 후 동기화됩니다. 이 기기의 기존 기록은 그대로 보존됩니다.';return}
   const L=(LG('log')||[]).filter(e=>e.name===a.name&&String(e.car||'')===String(a.car)).slice(-8).reverse();box.innerHTML='';
@@ -670,7 +674,7 @@ enOpts('복귀하겠습니다.');
 const saved=LG('db2');if(saved&&Object.keys(saved).length){load(saved,LG('dbName')||'',true);
   const r0=(saved[Object.keys(saved)[0]].rows||[])[0];if(r0&&!('cm' in r0)){OLDW=' ⚠ 새 기능(원흥 상차·화물)을 쓰려면 엑셀을 다시 불러오세요';fiAge()}}
 try{localStorage.removeItem('nas')}catch(e){}
-const savedAuth=getAuth();if(savedAuth){$('authName').value=savedAuth.name||'';$('authCar').value=savedAuth.car||'';if(savedAuth.expires_at&&Date.parse(savedAuth.expires_at)>Date.now()){authMessage(`저장된 인증: ${savedAuth.name} · ${savedAuth.car}`);applyIdentity();if(navigator.onLine){nasLoad(true);syncRecords()}}else authMessage('로그인 시간이 만료되었습니다. PIN으로 다시 로그인하세요. 로컬 작업은 계속 가능합니다.')}else if(navigator.onLine)nasShow('로그인 후 NAS에서 최신 업무자료를 불러올 수 있습니다.');else nasShow('오프라인입니다. 마지막으로 내려받은 자료를 사용합니다.');
+const savedAuth=getAuth();if(savedAuth){$('authName').value=savedAuth.name||'';$('authCar').value=savedAuth.car||'';if(savedAuth.expires_at&&Date.parse(savedAuth.expires_at)>Date.now()){authMessage(`저장된 인증: ${savedAuth.name} · ${savedAuth.car}`);applyIdentity();if(navigator.onLine){nasLoad(true);syncRecords()}}else authMessage('로그인 시간이 만료되었습니다. PIN으로 다시 로그인하세요. 로컬 작업은 계속 가능합니다.')}else if(navigator.onLine)nasShow('로그인 후 NAS에서 최신 업무자료를 불러올 수 있습니다.');else nasShow('오프라인입니다. 마지막으로 내려받은 자료를 사용합니다.');renderAuthUI();
 const lk=LG('km');if(lk)$('km').placeholder='지난번 '+lk;
 applyQueryOffset(0);
 tab(LG('tab')===2?2:1);
