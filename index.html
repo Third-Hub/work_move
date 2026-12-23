@@ -614,7 +614,7 @@ async function apiJson(action,data={}){
   if(!r.ok||!j.success)throw new Error(j.message||('서버 오류 (HTTP '+r.status+')'));return j;
 }
 let authExpanded=false;
-function renderAuthUI(){const a=getAuth(),valid=!!(a&&a.token&&a.expires_at&&Date.parse(a.expires_at)>Date.now());$('authCompact').hidden=!valid;$('authFields').hidden=valid&&!authExpanded;if(valid){$('authCompactStatus').textContent=`로그인 확인됨 · ${a.name} · ${a.car}`;$('authChange').textContent=authExpanded?'닫기':'계정 변경';}else authExpanded=false;}
+function renderAuthUI(){const a=getAuth(),valid=!!(a&&a.token&&a.expires_at&&Date.parse(a.expires_at)>Date.now());if(!valid)authExpanded=false;$('authCompact').hidden=!valid;$('authFields').hidden=valid&&!authExpanded;$('authFields').style.display=(valid&&!authExpanded)?'none':'';if(valid){$('authCompactStatus').textContent=`로그인 확인됨 · ${a.name} · ${a.car}`;$('authChange').textContent=authExpanded?'닫기':'계정 변경';}else $('authFields').style.display='';}
 function setAuth(a){LS('wm_auth',a);authExpanded=false;$('authName').value=a.name;$('authCar').value=a.car;$('authPin').value='';renderAuthUI();authMessage(`인증됨: ${a.name} · ${a.car} / 서버 기록 동기화 대기`)}
 function applyIdentity(){const a=getAuth();if(!a)return;const name=a.name,car=a.car;
   if(!$('nm').querySelector(`option[value="${CSS.escape(name)}"]`))$('nm').add(new Option(name,name));$('nm').value=name;onName();
@@ -630,7 +630,7 @@ async function doAuth(action){
 }
 $('authLogin').onclick=()=>doAuth('auth_login');$('authEnroll').onclick=()=>doAuth('auth_enroll');
 async function doLogout(){const a=getAuth();if(a){try{await apiJson('auth_logout')}catch(e){}}LS('wm_auth',null);authExpanded=false;$('authPin').value='';$('authInvite').value='';renderAuthUI();authMessage('로그아웃했습니다. 로컬에 아직 동기화되지 않은 기록은 기기에 남아 있습니다.')}
-$('authLogout').onclick=doLogout;$('authChange').onclick=()=>{if(!getAuth())return;authExpanded=!authExpanded;renderAuthUI();if(authExpanded)$('authName').focus()};
+$('authLogout').onclick=doLogout;$('authChange').onclick=(e)=>{e.preventDefault();const a=getAuth();if(!a)return;authExpanded=!authExpanded;$('authFields').hidden=!authExpanded;$('authFields').style.display=authExpanded?'':'none';$('authChange').textContent=authExpanded?'닫기':'계정 변경';if(authExpanded){$('authName').focus();}};
 function queueRecord(op,entry){const q=LG('wm_outbox')||[];const a=getAuth();const uid=entry&&entry.uid?entry.uid:'';const name=(entry&&entry.name)||(a&&a.name)||$('nm').value;const car=(entry&&entry.car)||(a&&a.car)||$('car').value;if(!name||!car||name==='__new'||car==='__new')return;if(op==='upsert'&&uid){const i=q.findIndex(x=>x.op==='upsert'&&x.entry&&x.entry.uid===uid&&x.name===name&&x.car===car);if(i>=0)q.splice(i,1)}q.push({qid:makeUid(),op,uid,entry:entry?JSON.parse(JSON.stringify(entry)):null,name,car,at:Date.now()});LS('wm_outbox',q)}
 function renderRecordManager(){const box=$('recManager');if(!box)return;const a=getAuth();if(!a){box.textContent='서버 기록은 로그인 후 동기화됩니다. 이 기기의 기존 기록은 그대로 보존됩니다.';return}
   const L=(LG('log')||[]).filter(e=>e.name===a.name&&String(e.car||'')===String(a.car)).slice(-8).reverse();box.innerHTML='';
