@@ -1,5 +1,5 @@
-// WorkMove v2.4.9: GitHub Pages PWA shell + offline fallback.
-const CACHE='workmove-v2.4.9';
+// WorkMove v2.4.10: GitHub Pages PWA shell + offline fallback.
+const CACHE='workmove-v2.4.10';
 const XLSX_URL='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
 const PRECACHE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png',XLSX_URL];
 self.addEventListener('install',event=>{
