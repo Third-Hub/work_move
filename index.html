@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>업무이동 문구 v2.4.3</title>
+<title>업무이동 문구 v2.4.6</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2b6df6">
 <link rel="icon" href="icon-192.png">
@@ -29,7 +29,7 @@ textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;
 .mr input{flex:1;min-width:0}.mr button{width:auto;flex:0 0 56px;padding:10px 4px;background:var(--card);color:var(--fg);border:1px solid var(--bd)}.mr button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 #cat button{min-width:0;padding:8px 4px;font-size:14px}
 </style></head><body>
-<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><b>업무이동 문구</b><span style="color:var(--mu);font-size:13px">v2.4.3</span></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><b>업무이동 문구</b><span style="color:var(--mu);font-size:13px">v2.4.6</span></div>
 <button id="inst" class="s" hidden style="margin-bottom:8px">📲 홈 화면에 앱으로 설치</button>
 <div class="c" id="authPanel">
 <div id="authCompact" class="authCompact" hidden><span id="authCompactStatus">로그인 확인됨</span><button type="button" class="s" id="authChange">계정 변경</button></div>
@@ -44,7 +44,7 @@ textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;
 <div class="r fileRow"><input type="file" id="f" accept=".xlsx,.xlsm"><button id="nb" class="s" style="flex:0 0 auto;width:auto;white-space:nowrap;padding:10px 12px">↻ 최신 자료 갱신</button></div>
 <div id="fi" style="color:var(--mu);font-size:13px;margin:6px 0"></div>
 <div id="nst" role="status" aria-live="polite" style="white-space:pre-wrap;font-size:12px;color:var(--mu);margin-bottom:8px">서버 자료를 자동으로 확인합니다.</div>
-<div class="r profileRow"><select id="sh" aria-label="월별 자료"></select><select id="nm" aria-label="이름"></select><select id="nm2" aria-label="두 번째 이름"></select><select id="car" aria-label="차량번호"></select></div>
+<div class="r profileRow"><select id="sh" aria-label="월별 자료" hidden></select><select id="nm" aria-label="이름"></select><select id="car" aria-label="차량번호"></select><select id="nm2" aria-label="두 번째 이름"></select></div>
 <div id="xr" class="r" hidden><input id="xi"><button id="xb" style="flex:0 0 80px">추가</button></div></div>
 <div class="tabs"><button id="t1" class="on">업무이동</button><button id="t2">원가산정</button></div>
 <div id="p1">
@@ -521,7 +521,7 @@ function applyQueryOffset(n){
   queryOffset=n;dT=false;
   const d=queryDate(),target=sheetForDate(d);
   if($('sh').value!==target){$('sh').value=target;fillNames()}
-  $('qdayLabel').textContent=n===0?'오늘':String(d.getFullYear())+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0')+' (영업일 '+(n>0?'+':'')+n+')';
+  $('qdayLabel').textContent=String(d.getFullYear())+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0')+(n===0?' (오늘)':' (영업일 '+(n>0?'+':'')+n+')');
   wsT=false;if(['원흥상차','화물하차'].includes($('en').value))prep();
   syncCost();
 }
@@ -630,7 +630,7 @@ async function doAuth(action){
 }
 $('authLogin').onclick=()=>doAuth('auth_login');$('authEnroll').onclick=()=>doAuth('auth_enroll');
 async function doLogout(){const a=getAuth();if(a){try{await apiJson('auth_logout')}catch(e){}}LS('wm_auth',null);authExpanded=false;$('authPin').value='';$('authInvite').value='';renderAuthUI();authMessage('로그아웃했습니다. 로컬에 아직 동기화되지 않은 기록은 기기에 남아 있습니다.')}
-$('authLogout').onclick=doLogout;$('authChange').onclick=(e)=>{e.preventDefault();const a=getAuth();if(!a)return;authExpanded=!authExpanded;$('authFields').hidden=!authExpanded;$('authFields').style.display=authExpanded?'':'none';$('authChange').textContent=authExpanded?'닫기':'계정 변경';if(authExpanded){$('authName').focus();}};
+$('authLogout').onclick=doLogout;const authToggle=()=>{authExpanded=!authExpanded;const panel=$('authFields'),btn=$('authChange');panel.hidden=!authExpanded;panel.style.display=authExpanded?'':'none';btn.textContent=authExpanded?'닫기':'계정 변경';if(authExpanded){const a=getAuth();if(a){$('authName').value=a.name||'';$('authCar').value=a.car||'';}$('authPin').value='';$('authName').focus();}};$('authChange').onclick=(e)=>{e.preventDefault();e.stopPropagation();authToggle()};
 function queueRecord(op,entry){const q=LG('wm_outbox')||[];const a=getAuth();const uid=entry&&entry.uid?entry.uid:'';const name=(entry&&entry.name)||(a&&a.name)||$('nm').value;const car=(entry&&entry.car)||(a&&a.car)||$('car').value;if(!name||!car||name==='__new'||car==='__new')return;if(op==='upsert'&&uid){const i=q.findIndex(x=>x.op==='upsert'&&x.entry&&x.entry.uid===uid&&x.name===name&&x.car===car);if(i>=0)q.splice(i,1)}q.push({qid:makeUid(),op,uid,entry:entry?JSON.parse(JSON.stringify(entry)):null,name,car,at:Date.now()});LS('wm_outbox',q)}
 function renderRecordManager(){const box=$('recManager');if(!box)return;const a=getAuth();if(!a){box.textContent='서버 기록은 로그인 후 동기화됩니다. 이 기기의 기존 기록은 그대로 보존됩니다.';return}
   const L=(LG('log')||[]).filter(e=>e.name===a.name&&String(e.car||'')===String(a.car)).slice(-8).reverse();box.innerHTML='';
