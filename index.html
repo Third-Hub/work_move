@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>업무이동 문구 v2.3</title>
+<title>업무이동 문구 v2.4</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2b6df6">
 <link rel="icon" href="icon-192.png">
@@ -24,7 +24,7 @@ button{background:var(--ac);color:#fff;border:0;font-weight:600}button.s{backgro
 textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;align-items:center}.hl{border-color:var(--ac)!important;color:var(--ac)!important}.mv{width:auto;padding:4px 10px;display:inline-block;margin:6px 6px 0 0;font-size:14px;background:var(--bg);color:var(--fg);border:1px solid var(--bd)}#m{color:var(--mu);font-size:13px}
 .tabs{display:flex;gap:6px;position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0;margin-bottom:6px}
 .tabs button{background:var(--card);color:var(--fg);border:1px solid var(--bd)}.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
-.sg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.sg button{width:auto;flex:1;min-width:80px;background:var(--card);color:var(--fg);border:1px solid var(--bd);padding:8px 6px;font-size:14px}.sg button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.qnav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px}.qnav button{width:42px;height:40px;flex:0 0 42px;padding:0;font-size:24px;background:var(--card);color:var(--fg);border:1px solid var(--bd)}.qdate{flex:1;text-align:center}.qdate b{display:block;font-size:17px}.qdate small{display:block;color:var(--mu);font-size:11px}
 .mr{display:flex;gap:8px;align-items:center;margin-bottom:8px}.mr>b{flex:0 0 40px}
 .mr input{flex:1;min-width:0}.mr button{width:auto;flex:0 0 56px;padding:10px 4px;background:var(--card);color:var(--fg);border:1px solid var(--bd)}.mr button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 #cat button{min-width:0;padding:8px 4px;font-size:14px}
@@ -46,7 +46,7 @@ textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;
 <div class="r"><select id="nm2"></select><select id="car"></select></div>
 <div id="xr" class="r" hidden><input id="xi"><button id="xb" style="flex:0 0 80px">추가</button></div></div>
 
-<div class="c"><h2>조회 기준 (업무이동 · 원가산정 공통)</h2><div class="sg" id="qday"><button type="button" data-offset="0" class="on">오늘</button><button type="button" data-offset="1">영업일 +1</button><button type="button" data-offset="2">영업일 +2</button><button type="button" data-offset="3">영업일 +3</button><button type="button" data-offset="4">영업일 +4</button><button type="button" data-offset="5">영업일 +5</button></div><div id="qdayLabel" style="font-size:12px;color:var(--mu)">공통 조회일: 오늘</div></div>
+<div class="c qnav"><button type="button" id="qdayPrev" aria-label="이전 영업일">−</button><div class="qdate"><b id="qdayLabel">오늘</b><small>업무이동 · 원가산정 공통 조회일</small></div><button type="button" id="qdayNext" aria-label="다음 영업일">＋</button></div>
 <div class="tabs"><button id="t1" class="on">업무이동</button><button id="t2">원가산정</button></div>
 <div id="p1">
 <div class="c"><h2>2. 방금 끝낸 곳 (▲▼ 순서 변경)</h2><select id="sc" style="margin-bottom:8px"></select><div id="ls"></div>
@@ -105,6 +105,7 @@ textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;
 <details style="margin-top:8px"><summary style="cursor:pointer;font-size:13px;color:var(--mu)">최근 기록 보기</summary><div id="lgl" style="font-size:12px;white-space:pre-wrap;margin-top:6px"></div></details>
 <button class="s" id="ld" style="margin-top:8px;font-size:13px;padding:6px">내보낸 기록 지우기</button></div>
 <details class="c"><summary style="cursor:pointer;color:var(--mu);font-size:13px">변경 내역</summary><div style="font-size:13px;color:var(--mu);margin-top:6px">
+<b>v2.4</b> 공통 조회일을 이전/다음 영업일 버튼으로 간편 변경<br>
 <b>v2.3</b> 업무이동·원가산정 공통 조회 기준(오늘/영업일 +N) 추가, 기본 날짜는 오늘로 고정<br>
 <b>v2.2</b> 엑셀 공휴일 시트를 이용한 영업일 계산 기능 추가<br>
 <b>v2.1</b> GitHub Pages 배포, NAS PIN 인증, 사용자별 JSON 기록 동기화 및 오프라인 대기열 추가<br>
@@ -163,9 +164,13 @@ function nextWorkday(base=new Date()){
   do{d.setDate(d.getDate()+1)}while(d.getDay()===0||d.getDay()===6||HOLIDAYS.has(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`));
   return d;
 }
-
+function previousWorkday(base=new Date()){
+  const d=new Date(base.getFullYear(),base.getMonth(),base.getDate());
+  do{d.setDate(d.getDate()-1)}while(d.getDay()===0||d.getDay()===6||HOLIDAYS.has(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`));
+  return d;
+}
 var queryOffset=0;
-function queryDate(){let d=new Date();d.setHours(0,0,0,0);for(let i=0;i<queryOffset;i++)d=nextWorkday(d);return d}
+function queryDate(){let d=new Date();d.setHours(0,0,0,0);for(let i=0;i<Math.abs(queryOffset);i++)d=queryOffset>0?nextWorkday(d):previousWorkday(d);return d}
 function sheetForDate(d){
   const t=String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0');
   return Object.prototype.hasOwnProperty.call(DB,t)?t:'';
@@ -495,12 +500,12 @@ function applyQueryOffset(n){
   queryOffset=n;dT=false;
   const d=queryDate(),target=sheetForDate(d);
   if($('sh').value!==target){$('sh').value=target;fillNames()}
-  $('qday').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.offset===n));
-  $('qdayLabel').textContent='공통 조회일: '+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0')+' · '+(n===0?'오늘':'영업일 +'+n);
+  $('qdayLabel').textContent=n===0?'오늘':String(d.getFullYear())+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0')+' (영업일 '+(n>0?'+':'')+n+')';
   wsT=false;if(['원흥상차','화물하차'].includes($('en').value))prep();
   syncCost();
 }
-$('qday').querySelectorAll('button').forEach(b=>b.onclick=()=>applyQueryOffset(+b.dataset.offset));
+$('qdayPrev').onclick=()=>applyQueryOffset(queryOffset-1);
+$('qdayNext').onclick=()=>applyQueryOffset(queryOffset+1);
 function tab(n){$('p1').hidden=n!==1;$('p2').hidden=n!==2;$('t1').classList.toggle('on',n===1);$('t2').classList.toggle('on',n===2);LS('tab',n);if(n===2)syncCost()}
 $('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);
 ['cd','cl','ho','hn','yk',...F,...ML.flatMap(([k])=>['n_'+k,'x_'+k])].forEach(i=>$(i).oninput=$(i).onchange=()=>{
