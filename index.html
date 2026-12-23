@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>업무이동 문구 v2.4.6</title>
+<title>업무이동 문구 v2.4.7</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2b6df6">
 <link rel="icon" href="icon-192.png">
@@ -25,6 +25,7 @@ textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;
 .tabs{display:flex;gap:6px;position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0;margin-bottom:6px}
 .tabs button{background:var(--card);color:var(--fg);border:1px solid var(--bd)}.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 .authCompact{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--mu)}.authCompact button{width:auto;flex:0 0 auto;padding:6px 10px;font-size:12px}.qnav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px}.qnav button{width:34px;height:32px;flex:0 0 34px;padding:0;font-size:20px;background:var(--card);color:var(--fg);border:1px solid var(--bd)}.qdate{flex:1;text-align:center;min-width:0}.qdate b{display:block;font-size:14px;white-space:nowrap}.qdate small{display:block;color:var(--mu);font-size:11px}.profileRow{display:flex;gap:5px}.profileRow select{flex:1 1 0;min-width:0;padding:9px 3px;font-size:12px}
+.sg#cat{display:flex;flex-wrap:nowrap;gap:5px}.sg#cat button{flex:1 1 0;width:0;white-space:nowrap;padding:8px 2px;font-size:13px}
 .mr{display:flex;gap:8px;align-items:center;margin-bottom:8px}.mr>b{flex:0 0 40px}
 .mr input{flex:1;min-width:0}.mr button{width:auto;flex:0 0 56px;padding:10px 4px;background:var(--card);color:var(--fg);border:1px solid var(--bd)}.mr button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 #cat button{min-width:0;padding:8px 4px;font-size:14px}
@@ -44,7 +45,7 @@ textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;
 <div class="r fileRow"><input type="file" id="f" accept=".xlsx,.xlsm"><button id="nb" class="s" style="flex:0 0 auto;width:auto;white-space:nowrap;padding:10px 12px">↻ 최신 자료 갱신</button></div>
 <div id="fi" style="color:var(--mu);font-size:13px;margin:6px 0"></div>
 <div id="nst" role="status" aria-live="polite" style="white-space:pre-wrap;font-size:12px;color:var(--mu);margin-bottom:8px">서버 자료를 자동으로 확인합니다.</div>
-<div class="r profileRow"><select id="sh" aria-label="월별 자료" hidden></select><select id="nm" aria-label="이름"></select><select id="car" aria-label="차량번호"></select><select id="nm2" aria-label="두 번째 이름"></select></div>
+<div class="r profileRow"><select id="nm" aria-label="이름"></select><select id="car" aria-label="차량번호"></select><select id="nm2" aria-label="두 번째 이름"></select><select id="sh" aria-label="월별 자료" hidden></select></div>
 <div id="xr" class="r" hidden><input id="xi"><button id="xb" style="flex:0 0 80px">추가</button></div></div>
 <div class="tabs"><button id="t1" class="on">업무이동</button><button id="t2">원가산정</button></div>
 <div id="p1">
@@ -106,7 +107,7 @@ textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;
 <button class="s" id="ld" style="margin-top:8px;font-size:13px;padding:6px">내보낸 기록 지우기</button>
 </details>
 <details class="c"><summary style="cursor:pointer;color:var(--mu);font-size:13px">변경 내역</summary><div style="font-size:13px;color:var(--mu);margin-top:6px">
-<b>v2.4.3</b> 모바일 문구 영역 정리: 납품·완료 구분 드롭다운 분리, 기타 메뉴에 원흥·화물·일영 통합, 원흥 상차 선택일 이후 영업일 3일까지 조회<br>
+<b>v2.4.7</b> 날짜 표시 단일화, 이름·차량·두 번째 이름 순서, 문구 버튼 한 줄 정렬 및 계정 변경 토글 개선<br>\n<b>v2.4.3</b> 모바일 문구 영역 정리: 납품·완료 구분 드롭다운 분리, 기타 메뉴에 원흥·화물·일영 통합, 원흥 상차 선택일 이후 영업일 3일까지 조회<br>
 <b>v2.4.2</b> 모바일 화면 정리: 파일 갱신 버튼 이동, 계기판 km 기록 삭제 버튼 이동, 업무로그 기본 접힘, 완료 문구에 일부 설치 선택 추가<br>
 <b>v2.4</b> 공통 조회일을 이전/다음 영업일 버튼으로 간편 변경<br>
 <b>v2.3</b> 업무이동·원가산정 공통 조회 기준(오늘/영업일 +N) 추가, 기본 날짜는 오늘로 고정<br>
@@ -614,7 +615,7 @@ async function apiJson(action,data={}){
   if(!r.ok||!j.success)throw new Error(j.message||('서버 오류 (HTTP '+r.status+')'));return j;
 }
 let authExpanded=false;
-function renderAuthUI(){const a=getAuth(),valid=!!(a&&a.token&&a.expires_at&&Date.parse(a.expires_at)>Date.now());if(!valid)authExpanded=false;$('authCompact').hidden=!valid;$('authFields').hidden=valid&&!authExpanded;$('authFields').style.display=(valid&&!authExpanded)?'none':'';if(valid){$('authCompactStatus').textContent=`로그인 확인됨 · ${a.name} · ${a.car}`;$('authChange').textContent=authExpanded?'닫기':'계정 변경';}else $('authFields').style.display='';}
+function renderAuthUI(){const a=getAuth(),valid=!!(a&&a.token&&a.expires_at&&Date.parse(a.expires_at)>Date.now());if(!valid)authExpanded=false;const compact=$('authCompact'),fields=$('authFields'),btn=$('authChange');compact.hidden=!valid;fields.hidden=valid&&!authExpanded;fields.style.display=(valid&&!authExpanded)?'none':'block';if(valid){$('authCompactStatus').textContent=`로그인 확인됨 · ${a.name} · ${a.car}`;btn.textContent=authExpanded?'닫기':'계정 변경';btn.setAttribute('aria-expanded',String(authExpanded));}else{fields.hidden=false;fields.style.display='block';}}
 function setAuth(a){LS('wm_auth',a);authExpanded=false;$('authName').value=a.name;$('authCar').value=a.car;$('authPin').value='';renderAuthUI();authMessage(`인증됨: ${a.name} · ${a.car} / 서버 기록 동기화 대기`)}
 function applyIdentity(){const a=getAuth();if(!a)return;const name=a.name,car=a.car;
   if(!$('nm').querySelector(`option[value="${CSS.escape(name)}"]`))$('nm').add(new Option(name,name));$('nm').value=name;onName();
@@ -630,7 +631,7 @@ async function doAuth(action){
 }
 $('authLogin').onclick=()=>doAuth('auth_login');$('authEnroll').onclick=()=>doAuth('auth_enroll');
 async function doLogout(){const a=getAuth();if(a){try{await apiJson('auth_logout')}catch(e){}}LS('wm_auth',null);authExpanded=false;$('authPin').value='';$('authInvite').value='';renderAuthUI();authMessage('로그아웃했습니다. 로컬에 아직 동기화되지 않은 기록은 기기에 남아 있습니다.')}
-$('authLogout').onclick=doLogout;const authToggle=()=>{authExpanded=!authExpanded;const panel=$('authFields'),btn=$('authChange');panel.hidden=!authExpanded;panel.style.display=authExpanded?'':'none';btn.textContent=authExpanded?'닫기':'계정 변경';if(authExpanded){const a=getAuth();if(a){$('authName').value=a.name||'';$('authCar').value=a.car||'';}$('authPin').value='';$('authName').focus();}};$('authChange').onclick=(e)=>{e.preventDefault();e.stopPropagation();authToggle()};
+$('authLogout').onclick=doLogout;function toggleAccountPanel(e){if(e){e.preventDefault();e.stopPropagation()}const a=getAuth();if(!a)return;authExpanded=!authExpanded;const panel=$('authFields'),btn=$('authChange');panel.hidden=!authExpanded;panel.style.display=authExpanded?'block':'none';btn.textContent=authExpanded?'닫기':'계정 변경';btn.setAttribute('aria-expanded',String(authExpanded));if(authExpanded){$('authName').value=a.name||'';$('authCar').value=a.car||'';$('authPin').value='';$('authName').focus();}}$('authChange').addEventListener('click',toggleAccountPanel);
 function queueRecord(op,entry){const q=LG('wm_outbox')||[];const a=getAuth();const uid=entry&&entry.uid?entry.uid:'';const name=(entry&&entry.name)||(a&&a.name)||$('nm').value;const car=(entry&&entry.car)||(a&&a.car)||$('car').value;if(!name||!car||name==='__new'||car==='__new')return;if(op==='upsert'&&uid){const i=q.findIndex(x=>x.op==='upsert'&&x.entry&&x.entry.uid===uid&&x.name===name&&x.car===car);if(i>=0)q.splice(i,1)}q.push({qid:makeUid(),op,uid,entry:entry?JSON.parse(JSON.stringify(entry)):null,name,car,at:Date.now()});LS('wm_outbox',q)}
 function renderRecordManager(){const box=$('recManager');if(!box)return;const a=getAuth();if(!a){box.textContent='서버 기록은 로그인 후 동기화됩니다. 이 기기의 기존 기록은 그대로 보존됩니다.';return}
   const L=(LG('log')||[]).filter(e=>e.name===a.name&&String(e.car||'')===String(a.car)).slice(-8).reverse();box.innerHTML='';
