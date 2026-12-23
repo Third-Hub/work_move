@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>업무이동 문구 v2.4.2</title>
+<title>업무이동 문구 v2.4.3</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2b6df6">
 <link rel="icon" href="icon-192.png">
@@ -29,7 +29,7 @@ textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;
 .mr input{flex:1;min-width:0}.mr button{width:auto;flex:0 0 56px;padding:10px 4px;background:var(--card);color:var(--fg);border:1px solid var(--bd)}.mr button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 #cat button{min-width:0;padding:8px 4px;font-size:14px}
 </style></head><body>
-<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><b>업무이동 문구</b><span style="color:var(--mu);font-size:13px">v2.4.2</span></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><b>업무이동 문구</b><span style="color:var(--mu);font-size:13px">v2.4.3</span></div>
 <button id="inst" class="s" hidden style="margin-bottom:8px">📲 홈 화면에 앱으로 설치</button>
 <div class="c" id="authPanel">
 <div id="authCompact" class="authCompact" hidden><span id="authCompactStatus">로그인 확인됨</span><button type="button" class="s" id="authChange">계정 변경</button></div>
@@ -64,8 +64,8 @@ textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;
 <div id="kw" style="font-size:13px;margin-top:6px"></div></div>
 
 <div class="c"><h2>4. 문구 (아래 칸은 직접 수정도 가능)</h2>
-<div class="r"><select id="stp" style="flex:0 0 112px"><option value="">일반</option><option value="일부 설치">일부 설치</option></select><input id="org" placeholder="완료한 곳 (비우면 문구만)"></div>
-<div class="r"><select id="stt"><option>납품 완료</option><option>설치 완료</option><option>회수 완료</option><option>전달 완료</option><option>AS 완료</option></select></div>
+<input id="org" placeholder="완료한 곳 (비우면 문구만)" style="margin-bottom:8px">
+<div class="r"><select id="stp" aria-label="납품 구분"><option value="">납품</option><option value="일부 설치">일부 설치</option></select><select id="stt" aria-label="완료 구분"><option>납품 완료</option><option>설치 완료</option><option>회수 완료</option><option>전달 완료</option><option>AS 완료</option></select></div>
 <div class="sg" id="cat"></div>
 <select id="en" style="margin-bottom:8px"></select>
 <div id="etw" hidden style="margin-bottom:8px"><div class="r"><button class="s" id="em">−10분</button><input type="time" id="eta"><button class="s" id="ep">+10분</button></div>
@@ -108,6 +108,7 @@ textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;
 <button class="s" id="ld" style="margin-top:8px;font-size:13px;padding:6px">내보낸 기록 지우기</button>
 </details>
 <details class="c"><summary style="cursor:pointer;color:var(--mu);font-size:13px">변경 내역</summary><div style="font-size:13px;color:var(--mu);margin-top:6px">
+<b>v2.4.3</b> 모바일 문구 영역 정리: 납품·완료 구분 드롭다운 분리, 기타 메뉴에 원흥·화물·일영 통합, 원흥 상차 선택일 이후 영업일 3일까지 조회<br>
 <b>v2.4.2</b> 모바일 화면 정리: 파일 갱신 버튼 이동, 계기판 km 기록 삭제 버튼 이동, 업무로그 기본 접힘, 완료 문구에 일부 설치 선택 추가<br>
 <b>v2.4</b> 공통 조회일을 이전/다음 영업일 버튼으로 간편 변경<br>
 <b>v2.3</b> 업무이동·원가산정 공통 조회 기준(오늘/영업일 +N) 추가, 기본 날짜는 오늘로 고정<br>
@@ -295,8 +296,8 @@ function list(){
 }
 const CATS=[['go','이동·출발',['이동','출발하겠습니다.','대기하겠습니다.']],
  ['back','복귀',['복귀하겠습니다.','복귀했습니다.','복귀예정','복귀중 현장 퇴근하겠습니다.','복귀중 식사후 현장 퇴근하겠습니다.','숙소 이동하여 업무 마무리하겠습니다.']],
- ['wm','원흥',['원흥상차','원흥전달','원흥하차']],['cg','화물',['화물하차']],['cu','직접',[]]];
-const LAB={'이동':'이동하겠습니다','복귀예정':'복귀예정시간 알림 (시각 선택)','원흥상차':'원흥 상차 완료 (목록)','원흥전달':'원흥 전달 완료','원흥하차':'원흥 하차 완료','화물하차':'화물 하차 완료 (월별 화물건)','직접':'✎ 직접 입력'};
+ ['etc','기타',['원흥상차','원흥전달','원흥하차','화물하차','일영']],['cu','직접',[]]];
+const LAB={'이동':'이동하겠습니다','복귀예정':'복귀예정시간 알림 (시각 선택)','원흥상차':'원흥 상차 완료 (목록)','원흥전달':'원흥 전달 완료','원흥하차':'원흥 하차 완료','화물하차':'화물 하차 완료 (월별 화물건)','일영':'일영','직접':'✎ 직접 입력'};
 const STAND=['복귀했습니다.','복귀중 현장 퇴근하겠습니다.','복귀중 식사후 현장 퇴근하겠습니다.','복귀예정','원흥상차','원흥전달','원흥하차','화물하차'];
 var CAT='go',wsT=false,CG=[];
 const catOf=v=>{for(const[k,,l]of CATS)if(l.includes(v))return k;return 'cu'};
@@ -321,12 +322,29 @@ function wmItems(sheet){
   return out.map(g=>{const org=g.raw.replace(/\s*-\s*위메이드\s*$/,'').replace(/^\(재\)\s*/,'');
     if(g.st)g.it.push('멀티스탠드 '+g.st+'EA');return g.it.length?`${org} - ${g.it.join(' / ')}`:org});
 }
+function wmWorkdaySheets(startKey){
+  const [m,d]=startKey.split('.').map(Number),year=new Date().getFullYear();
+  const base=new Date(year,m-1,d);base.setHours(0,0,0,0);
+  const out=[startKey];let cur=new Date(base),count=0,guard=0;
+  while(count<3&&guard++<12){cur.setDate(cur.getDate()+1);
+    const key=`${String(cur.getMonth()+1).padStart(2,'0')}.${String(cur.getDate()).padStart(2,'0')}`;
+    const holiday=`${cur.getFullYear()}-${String(cur.getMonth()+1).padStart(2,'0')}-${String(cur.getDate()).padStart(2,'0')}`;
+    if(cur.getDay()===0||cur.getDay()===6||HOLIDAYS.has(holiday))continue;
+    count++;if(Object.prototype.hasOwnProperty.call(DB,key))out.push(key);
+  }
+  return out;
+}
 function buildWm(){
   const ks=Object.keys(DB);
   if($('ws').options.length!==ks.length)$('ws').innerHTML=ks.map(k=>`<option>${k}</option>`).join('');
   if(!wsT&&ks.length)$('ws').value=nextSheet();
-  const L=wmItems($('ws').value);
-  $('wl').innerHTML=L.length?L.map(t=>`<label class="st" style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" checked data-t="${t.replace(/"/g,'&quot;')}" style="width:auto;margin-top:4px">${t}</label>`).join(''):'<small>이 날짜 시트에 위메이드 건이 없습니다. (엑셀을 다시 불러왔는지 확인하세요)</small>';
+  const days=wmWorkdaySheets($('ws').value),blocks=[];
+  days.forEach(day=>{
+    const L=wmItems(day);
+    blocks.push(`<div style="font-weight:600;color:var(--mu);margin:8px 0 4px">${day}${day===$('ws').value?' · 선택일':' · 이후 영업일'}</div>`+
+      (L.length?L.map(t=>`<label class="st" style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" checked data-date="${day}" data-t="${t.replace(/"/g,'&quot;')}" style="width:auto;margin-top:4px">${t}</label>`).join(''):'<small style="display:block;color:var(--mu);padding:4px 0">등록된 위메이드 상차 없음</small>'));
+  });
+  $('wl').innerHTML=blocks.join('')||'<small>조회할 날짜 자료가 없습니다.</small>';
   $('wl').querySelectorAll('input').forEach(i=>i.onchange=compose);
 }
 function cgGroups(sheet){const out=[];((DB[sheet]||{rows:[]}).rows).forEach(r=>{if(!r.cg)return;
@@ -386,9 +404,10 @@ function compose(){
   $('pw1').hidden=en!=='원흥상차';$('pw2').hidden=!(en==='원흥전달'||en==='원흥하차');$('pc').hidden=en!=='화물하차';
   if(en==='복귀예정'&&!$('eta').value)$('eta').value=defEta();
   if(ARR){$('out').value=`복귀했습니다.\n${tail}`;return}
-  if(en==='원흥상차'){$('out').value=['원흥 상차 완료.',...[...document.querySelectorAll('#wl input:checked')].map(i=>i.dataset.t)].join('\n');return}
+  if(en==='원흥상차'){$('out').value=['원흥 상차 완료.',...[...document.querySelectorAll('#wl input:checked')].map(i=>`${i.dataset.date} ${i.dataset.t}`)].join('\n');return}
   if(en==='원흥전달'||en==='원흥하차'){const x=$('wt').value.trim();$('out').value=`${x?x+' ':''}원흥 ${en==='원흥전달'?'전달':'하차'} 완료.`;return}
   if(en==='화물하차'){const o=$('cgo').value.split('\n').map(s=>s.trim()).filter(Boolean),t=$('cgt').value.trim(),e2=`${t?t+'톤 ':''}화물 하차 완료.`;$('out').value=o.length>1?o.join('\n')+'\n'+e2:(o[0]?o[0]+' ':'')+e2;return}
+  if(en==='일영'){$('out').value=`일영 이동하겠습니다.\n${tail}`;return}
   if(en==='복귀예정'){const[h,m]=$('eta').value.split(':');$('out').value=`${$('car').value}${$('nv').checked?' 네비상':''}\n복귀예정시간 ${+h}시${m}분입니다.`;return}
   if(['복귀했습니다.','복귀중 현장 퇴근하겠습니다.','복귀중 식사후 현장 퇴근하겠습니다.'].includes(en)){$('out').value=`${en}\n${tail}`;return}
   if(en==='출발하겠습니다.'||en==='대기하겠습니다.'){$('out').value=`${o?o+' ':''}${en}\n${tail}`;return}
@@ -547,7 +566,7 @@ function buildLog(fmt){
     const cols=['ts','t','sheet','date','name','name2','car','km','org','stp','st','en','nx','text'],q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
     body='\ufeff'+[cols.join(',')].concat(L.map(e=>cols.map(c=>q(e[c])).join(','))).join('\r\n');type='text/csv';ext='csv';
   }else{
-    body=JSON.stringify({app:'업무이동 문구',version:'2.3',schema:1,name:me,month:ym,exported:stamp(),entries:L},null,1);type='application/json';ext='json';
+    body=JSON.stringify({app:'업무이동 문구',version:'2.4.3',schema:1,name:me,month:ym,exported:stamp(),entries:L},null,1);type='application/json';ext='json';
   }
   return{ym,body,type,fn:`업무로그_${me}_${ym}.${ext}`};
 }
