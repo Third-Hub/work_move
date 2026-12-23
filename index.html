@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>업무이동 문구 v2.4.1</title>
+<title>업무이동 문구 v2.4.2</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2b6df6">
 <link rel="icon" href="icon-192.png">
@@ -29,7 +29,7 @@ textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;
 .mr input{flex:1;min-width:0}.mr button{width:auto;flex:0 0 56px;padding:10px 4px;background:var(--card);color:var(--fg);border:1px solid var(--bd)}.mr button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 #cat button{min-width:0;padding:8px 4px;font-size:14px}
 </style></head><body>
-<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><b>업무이동 문구</b><span style="color:var(--mu);font-size:13px">v2.4.1</span></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><b>업무이동 문구</b><span style="color:var(--mu);font-size:13px">v2.4.2</span></div>
 <button id="inst" class="s" hidden style="margin-bottom:8px">📲 홈 화면에 앱으로 설치</button>
 <div class="c" id="authPanel">
 <div id="authCompact" class="authCompact" hidden><span id="authCompactStatus">로그인 확인됨</span><button type="button" class="s" id="authChange">계정 변경</button></div>
@@ -40,9 +40,8 @@ textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;
 <div class="r"><button class="s" id="authLogout">로그아웃</button></div>
 <div id="authStatus" style="font-size:12px;color:var(--mu)">온라인 최초 사용 시 이름·차량번호를 관리자에게 등록한 뒤 PIN을 설정하세요. NAS가 연결되지 않아도 저장된 앱과 자료는 계속 사용할 수 있습니다.</div></div></div>
 <div class="c"><h2>1. 월별 엑셀</h2>
-<input type="file" id="f" accept=".xlsx,.xlsm">
+<div class="r fileRow"><input type="file" id="f" accept=".xlsx,.xlsm"><button id="nb" class="s" style="flex:0 0 auto;width:auto;white-space:nowrap;padding:10px 12px">↻ 최신 자료 갱신</button></div>
 <div id="fi" style="color:var(--mu);font-size:13px;margin:6px 0"></div>
-<button id="nb" style="margin-bottom:8px">↻ 최신 자료 갱신</button>
 <div id="nst" role="status" aria-live="polite" style="white-space:pre-wrap;font-size:12px;color:var(--mu);margin-bottom:8px">서버 자료를 자동으로 확인합니다.</div>
 <div class="r"><select id="sh"></select><select id="nm"></select></div>
 <div class="r"><select id="nm2"></select><select id="car"></select></div>
@@ -58,14 +57,15 @@ textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;
 <div id="cm" style="color:var(--mu);font-size:13px"></div>
 </div>
 
-<div class="c"><h2>3. 계기판 km</h2>
+<div class="c"><div class="rw"><h2 style="margin:0">3. 계기판 km</h2><button class="s" id="kc" hidden style="width:auto;padding:4px 8px;font-size:12px">이 차량 km 기록 삭제</button></div>
 <div class="r"><input id="km" inputmode="numeric" placeholder="계기판 km"><button class="s" id="cam" style="flex:0 0 90px">📷 촬영</button><button class="s" id="alb" style="flex:0 0 90px">🖼 앨범</button></div>
 <input type="file" id="ph" accept="image/*" capture="environment" hidden><input type="file" id="ph2" accept="image/*" hidden>
 <div id="ch"></div><div id="m" style="color:var(--mu);font-size:13px"></div>
-<div id="kw" style="font-size:13px;margin-top:6px"></div><button class="s" id="kc" hidden style="width:auto;padding:4px 10px;font-size:13px;margin-top:6px">이 차량 km 기록 삭제</button></div>
+<div id="kw" style="font-size:13px;margin-top:6px"></div></div>
 
 <div class="c"><h2>4. 문구 (아래 칸은 직접 수정도 가능)</h2>
-<div class="r"><input id="org" placeholder="완료한 곳 (비우면 문구만)"><select id="stt" style="flex:0 0 110px"><option>납품 완료</option><option>설치 완료</option><option>회수 완료</option><option>전달 완료</option><option>AS 완료</option></select></div>
+<div class="r"><select id="stp" style="flex:0 0 112px"><option value="">일반</option><option value="일부 설치">일부 설치</option></select><input id="org" placeholder="완료한 곳 (비우면 문구만)"></div>
+<div class="r"><select id="stt"><option>납품 완료</option><option>설치 완료</option><option>회수 완료</option><option>전달 완료</option><option>AS 완료</option></select></div>
 <div class="sg" id="cat"></div>
 <select id="en" style="margin-bottom:8px"></select>
 <div id="etw" hidden style="margin-bottom:8px"><div class="r"><button class="s" id="em">−10분</button><input type="time" id="eta"><button class="s" id="ep">+10분</button></div>
@@ -97,7 +97,7 @@ textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;
 <div class="r" style="margin:8px 0 0"><button id="ccp">복사</button><button class="s" id="csd">공유</button></div>
 <button class="s" id="crs" style="margin-top:8px;font-size:13px;padding:6px">새로 작성 (입력 비우기)</button></div>
 </div>
-<div class="c"><h2>기록 (업무로그)</h2>
+<details class="c" id="logPanel"><summary style="cursor:pointer;color:var(--mu);font-size:14px;font-weight:600">기록 (업무로그)</summary>
 <div id="lgs" style="font-size:14px;margin-bottom:8px"></div>
 <div id="recManager" style="font-size:13px;margin-bottom:8px"></div>
 <select id="lf" style="margin-bottom:8px"><option value="json">형식: JSON (집계용)</option><option value="csv">형식: CSV (엑셀에서 열기)</option></select>
@@ -106,6 +106,7 @@ textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;
 <div id="pw" style="font-size:12px;color:var(--mu);margin-top:6px"></div>
 <details style="margin-top:8px"><summary style="cursor:pointer;font-size:13px;color:var(--mu)">최근 기록 보기</summary><div id="lgl" style="font-size:12px;white-space:pre-wrap;margin-top:6px"></div></details>
 <button class="s" id="ld" style="margin-top:8px;font-size:13px;padding:6px">내보낸 기록 지우기</button></div>
+</details>
 <details class="c"><summary style="cursor:pointer;color:var(--mu);font-size:13px">변경 내역</summary><div style="font-size:13px;color:var(--mu);margin-top:6px">
 <b>v2.4</b> 공통 조회일을 이전/다음 영업일 버튼으로 간편 변경<br>
 <b>v2.3</b> 업무이동·원가산정 공통 조회 기준(오늘/영업일 +N) 추가, 기본 날짜는 오늘로 고정<br>
@@ -379,7 +380,7 @@ function saveKm(){const v=$('km').value.trim(),c=$('car').value;if(!/^\d+$/.test
 $('kc').onclick=()=>{const h=kmh();delete h[$('car').value];LS('kmh',h);chk()};
 function compose(){
   chk();
-  const tail=`-${[$('nm').value,$('nm2').value].filter(x=>x&&x!=='__new').join(', ')}(${$('car').value==='__new'?'':$('car').value}-${$('km').value.trim()})`,o=$('org').value.trim(),nx=$('nx').value.trim(),en=$('en').value;
+  const tail=`-${[$('nm').value,$('nm2').value].filter(x=>x&&x!=='__new').join(', ')}(${$('car').value==='__new'?'':$('car').value}-${$('km').value.trim()})`,o=$('org').value.trim(),prefix=$('stp').value,nx=$('nx').value.trim(),en=$('en').value;
   $('cu').hidden=en!=='직접';$('etw').hidden=en!=='복귀예정';
   $('pw1').hidden=en!=='원흥상차';$('pw2').hidden=!(en==='원흥전달'||en==='원흥하차');$('pc').hidden=en!=='화물하차';
   if(en==='복귀예정'&&!$('eta').value)$('eta').value=defEta();
@@ -391,7 +392,7 @@ function compose(){
   if(['복귀했습니다.','복귀중 현장 퇴근하겠습니다.','복귀중 식사후 현장 퇴근하겠습니다.'].includes(en)){$('out').value=`${en}\n${tail}`;return}
   if(en==='출발하겠습니다.'||en==='대기하겠습니다.'){$('out').value=`${o?o+' ':''}${en}\n${tail}`;return}
   const end=en==='이동'?`${nx||'(다음 목적지)'} 이동하겠습니다.`:en==='직접'?$('cu').value.trim():en;
-  $('out').value=`${o?o+' '+$('stt').value+'. ':''}${end}\n${tail}`;
+  $('out').value=`${o?o+' '+(prefix?prefix+' ':'')+$('stt').value+'. ':''}${end}\n${tail}`;
 }
 $('f').onchange=async e=>{const f=e.target.files[0];if(!f)return;
   try{load(parse(XLSX.read(await f.arrayBuffer(),{type:'array'})),f.name)}catch(x){$('fi').textContent='파일을 읽지 못했습니다: '+x.message}};
@@ -407,7 +408,7 @@ $('xb').onclick=()=>{let v=$('xi').value.trim();if(!v)return;
   if(XK==='car'){v=pad(v);const x=LG('xc')||[];if(!x.includes(v)){x.push(v);LS('xc',x)}fillCar(v);const c=LG('cars')||{};c[$('nm').value]=v;LS('cars',c)}
   else{const x=LG('xn')||[];if(!x.includes(v)){x.push(v);LS('xn',x)}if(XK==='nm')fillNames(v);else fill2(v)}
   $('xr').hidden=true;compose()};
-['org','stt','nx','km','en','cu','eta','nv'].forEach(i=>$(i).oninput=()=>{if(i==='en'){enManual=true;prep()}if(i==='km'){LS('km',$('km').value);if(!enManual)enOpts(autoEn())}compose()});
+['org','stp','stt','nx','km','en','cu','eta','nv'].forEach(i=>$(i).oninput=()=>{if(i==='en'){enManual=true;prep()}if(i==='km'){LS('km',$('km').value);if(!enManual)enOpts(autoEn())}compose()});
 $('cp').onclick=async()=>{saveKm();const en0=$('en').value,t=$('out').value,p=$('cu').value.trim();
   if($('en').value==='직접'&&p){const a=LG('ph')||[];if(!a.includes(p)){a.push(p);LS('ph',a)}enOpts(p);$('cu').value='';compose();$('out').value=t}
   try{await navigator.clipboard.writeText(t)}catch(e){$('out').select();document.execCommand('copy')}
@@ -527,7 +528,7 @@ function addLog(e){
   L.push(e);LS('log',L);queueRecord('upsert',e);lgUI();syncRecords();
 }
 function logMove(text,en0){const k=$('km').value.trim(),sa=STAND.includes(en0);
-  addLog({t:'move',sheet:$('sh').value,name:$('nm').value,name2:$('nm2').value,car:$('car').value,km:/^\d+$/.test(k)?+k:null,org:sa?null:$('org').value.trim(),st:sa?null:$('stt').value,en:en0,nx:sa?null:$('nx').value.trim(),text})}
+  addLog({t:'move',sheet:$('sh').value,name:$('nm').value,name2:$('nm2').value,car:$('car').value,km:/^\d+$/.test(k)?+k:null,org:sa?null:$('org').value.trim(),st:sa?null:$('stt').value,stp:sa?null:$('stp').value,en:en0,nx:sa?null:$('nx').value.trim(),text})}
 function logCost(text){
   addLog({t:'cost',sheet:$('sh').value,date:$('cd').value.trim(),name:$('nm').value,name2:$('nm2').value,car:$('car').value,text,blocks:JSON.parse(JSON.stringify(B)).map(b=>{delete b.dirty;return b})})}
 function lgUI(){
@@ -542,7 +543,7 @@ function buildLog(fmt){
   if(!L.length)return null;
   let body,type,ext;
   if(fmt==='csv'){
-    const cols=['ts','t','sheet','date','name','name2','car','km','org','st','en','nx','text'],q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+    const cols=['ts','t','sheet','date','name','name2','car','km','org','stp','st','en','nx','text'],q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
     body='\ufeff'+[cols.join(',')].concat(L.map(e=>cols.map(c=>q(e[c])).join(','))).join('\r\n');type='text/csv';ext='csv';
   }else{
     body=JSON.stringify({app:'업무이동 문구',version:'2.3',schema:1,name:me,month:ym,exported:stamp(),entries:L},null,1);type='application/json';ext='json';
