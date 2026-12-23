@@ -167,11 +167,8 @@ function nextWorkday(base=new Date()){
 var queryOffset=0;
 function queryDate(){let d=new Date();d.setHours(0,0,0,0);for(let i=0;i<queryOffset;i++)d=nextWorkday(d);return d}
 function sheetForDate(d){
-  const ns=Object.keys(DB),t=String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0');
-  if(ns.includes(t))return t;
-  const want=d.getMonth()*100+d.getDate();
-  const future=ns.map(n=>({n,m:n.match(/^(\d{1,2})\.(\d{1,2})$/)})).filter(x=>x.m).map(x=>({n:x.n,key:+x.m[1]*100+(+x.m[2])})).filter(x=>x.key>=want).sort((a,b)=>a.key-b.key);
-  return future.length?future[0].n:(ns[0]||'');
+  const t=String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0');
+  return Object.prototype.hasOwnProperty.call(DB,t)?t:'';
 }
 function parse(wb){
   const out={};
@@ -497,7 +494,7 @@ function syncCost(){
 function applyQueryOffset(n){
   queryOffset=n;dT=false;
   const d=queryDate(),target=sheetForDate(d);
-  if(target&&$('sh').value!==target){$('sh').value=target;fillNames()}
+  if($('sh').value!==target){$('sh').value=target;fillNames()}
   $('qday').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.offset===n));
   $('qdayLabel').textContent='공통 조회일: '+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0')+' · '+(n===0?'오늘':'영업일 +'+n);
   wsT=false;if(['원흥상차','화물하차'].includes($('en').value))prep();
