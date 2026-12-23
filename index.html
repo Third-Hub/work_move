@@ -30,7 +30,7 @@ textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;
 .mr input{flex:1;min-width:0}.mr button{width:auto;flex:0 0 56px;padding:10px 4px;background:var(--card);color:var(--fg);border:1px solid var(--bd)}.mr button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 #cat button{min-width:0;padding:8px 4px;font-size:14px}
 </style></head><body>
-<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><b>업무이동 문구</b><span style="color:var(--mu);font-size:13px">v2.4.6</span></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><b>업무이동 문구</b><span style="color:var(--mu);font-size:13px">v2.4.8</span></div>
 <button id="inst" class="s" hidden style="margin-bottom:8px">📲 홈 화면에 앱으로 설치</button>
 <div class="c" id="authPanel">
 <div id="authCompact" class="authCompact" hidden><span id="authCompactStatus">로그인 확인됨</span><button type="button" class="s" id="authChange">계정 변경</button></div>
@@ -45,8 +45,7 @@ textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;
 <div class="r fileRow"><input type="file" id="f" accept=".xlsx,.xlsm"><button id="nb" class="s" style="flex:0 0 auto;width:auto;white-space:nowrap;padding:10px 12px">↻ 최신 자료 갱신</button></div>
 <div id="fi" style="color:var(--mu);font-size:13px;margin:6px 0"></div>
 <div id="nst" role="status" aria-live="polite" style="white-space:pre-wrap;font-size:12px;color:var(--mu);margin-bottom:8px">서버 자료를 자동으로 확인합니다.</div>
-<div class="r profileRow"><select id="nm" aria-label="이름"></select><select id="car" aria-label="차량번호"></select><select id="nm2" aria-label="두 번째 이름"></select><select id="sh" aria-label="월별 자료" hidden></select></div>
-<div id="xr" class="r" hidden><input id="xi"><button id="xb" style="flex:0 0 80px">추가</button></div></div>
+<div class="r profileRow"><select id="nm" aria-label="이름"></select><select id="car" aria-label="차량번호"></select><select id="nm2" aria-label="두 번째 이름"></select><div id="xr" class="r" hidden style="margin:0;gap:4px;min-width:0"><input id="xi" style="min-width:0;padding:8px 5px;font-size:12px"><button id="xb" style="flex:0 0 48px;width:48px;padding:8px 3px;font-size:12px">추가</button></div><select id="sh" aria-label="월별 자료" hidden></select></div></div>
 <div class="tabs"><button id="t1" class="on">업무이동</button><button id="t2">원가산정</button></div>
 <div id="p1">
 <div class="c"><h2>2. 방금 끝낸 곳 (▲▼ 순서 변경)</h2><select id="sc" style="margin-bottom:8px"></select><div id="ls"></div>
@@ -107,7 +106,9 @@ textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;
 <button class="s" id="ld" style="margin-top:8px;font-size:13px;padding:6px">내보낸 기록 지우기</button>
 </details>
 <details class="c"><summary style="cursor:pointer;color:var(--mu);font-size:13px">변경 내역</summary><div style="font-size:13px;color:var(--mu);margin-top:6px">
-<b>v2.4.7</b> 날짜 표시 단일화, 이름·차량·두 번째 이름 순서, 문구 버튼 한 줄 정렬 및 계정 변경 토글 개선<br>\n<b>v2.4.3</b> 모바일 문구 영역 정리: 납품·완료 구분 드롭다운 분리, 기타 메뉴에 원흥·화물·일영 통합, 원흥 상차 선택일 이후 영업일 3일까지 조회<br>
+<b>v2.4.8</b> 계정 변경 표시 안정화, 인원 추가 위치 조정 및 모바일 화면 수정<br>
+<b>v2.4.7</b> 날짜 표시 단일화, 이름·차량·두 번째 이름 순서, 문구 버튼 한 줄 정렬<br>
+<b>v2.4.3</b> 모바일 문구 영역 정리: 납품·완료 구분 드롭다운 분리, 기타 메뉴에 원흥·화물·일영 통합, 원흥 상차 선택일 이후 영업일 3일까지 조회<br>
 <b>v2.4.2</b> 모바일 화면 정리: 파일 갱신 버튼 이동, 계기판 km 기록 삭제 버튼 이동, 업무로그 기본 접힘, 완료 문구에 일부 설치 선택 추가<br>
 <b>v2.4</b> 공통 조회일을 이전/다음 영업일 버튼으로 간편 변경<br>
 <b>v2.3</b> 업무이동·원가산정 공통 조회 기준(오늘/영업일 +N) 추가, 기본 날짜는 오늘로 고정<br>
@@ -418,15 +419,15 @@ $('f').onchange=async e=>{const f=e.target.files[0];if(!f)return;
 $('sh').onchange=()=>{dT=false;fillNames();if(!$('p2').hidden)syncCost()};
 $('sc').onchange=()=>stops();
 var XK='';
-function ask(k){XK=k;$('xr').hidden=false;$('xi').value='';$('xi').placeholder=k==='car'?'추가할 차량번호':'추가할 이름';$('xi').focus()}
-$('nm').onchange=()=>{if($('nm').value==='__new')return ask('nm');$('xr').hidden=true;onName()};
-$('nm2').onchange=()=>{if($('nm2').value==='__new')return ask('nm2');$('xr').hidden=true;compose()};
+function ask(k){XK=k;if(k==='nm2')$('nm2').hidden=true;$('xr').hidden=false;$('xi').value='';$('xi').placeholder=k==='car'?'차량번호 추가':k==='nm2'?'두 번째 인원 추가':'이름 추가';$('xi').focus()}
+$('nm').onchange=()=>{if($('nm').value==='__new')return ask('nm');$('xr').hidden=true;$('nm2').hidden=false;onName()};
+$('nm2').onchange=()=>{if($('nm2').value==='__new')return ask('nm2');$('xr').hidden=true;$('nm2').hidden=false;compose()};
 $('car').onchange=()=>{if($('car').value==='__new')return ask('car');$('xr').hidden=true;
   const c=LG('cars')||{},n=$('nm').value;if(n){c[n]=$('car').value;LS('cars',c)}compose()};
 $('xb').onclick=()=>{let v=$('xi').value.trim();if(!v)return;
   if(XK==='car'){v=pad(v);const x=LG('xc')||[];if(!x.includes(v)){x.push(v);LS('xc',x)}fillCar(v);const c=LG('cars')||{};c[$('nm').value]=v;LS('cars',c)}
   else{const x=LG('xn')||[];if(!x.includes(v)){x.push(v);LS('xn',x)}if(XK==='nm')fillNames(v);else fill2(v)}
-  $('xr').hidden=true;compose()};
+  $('xr').hidden=true;$('nm2').hidden=false;compose()};
 ['org','stp','stt','nx','km','en','cu','eta','nv'].forEach(i=>$(i).oninput=()=>{if(i==='en'){enManual=true;prep()}if(i==='km'){LS('km',$('km').value);if(!enManual)enOpts(autoEn())}compose()});
 $('cp').onclick=async()=>{saveKm();const en0=$('en').value,t=$('out').value,p=$('cu').value.trim();
   if($('en').value==='직접'&&p){const a=LG('ph')||[];if(!a.includes(p)){a.push(p);LS('ph',a)}enOpts(p);$('cu').value='';compose();$('out').value=t}
@@ -631,7 +632,7 @@ async function doAuth(action){
 }
 $('authLogin').onclick=()=>doAuth('auth_login');$('authEnroll').onclick=()=>doAuth('auth_enroll');
 async function doLogout(){const a=getAuth();if(a){try{await apiJson('auth_logout')}catch(e){}}LS('wm_auth',null);authExpanded=false;$('authPin').value='';$('authInvite').value='';renderAuthUI();authMessage('로그아웃했습니다. 로컬에 아직 동기화되지 않은 기록은 기기에 남아 있습니다.')}
-$('authLogout').onclick=doLogout;function toggleAccountPanel(e){if(e){e.preventDefault();e.stopPropagation()}const a=getAuth();if(!a)return;authExpanded=!authExpanded;const panel=$('authFields'),btn=$('authChange');panel.hidden=!authExpanded;panel.style.display=authExpanded?'block':'none';btn.textContent=authExpanded?'닫기':'계정 변경';btn.setAttribute('aria-expanded',String(authExpanded));if(authExpanded){$('authName').value=a.name||'';$('authCar').value=a.car||'';$('authPin').value='';$('authName').focus();}}$('authChange').addEventListener('click',toggleAccountPanel);
+$('authLogout').onclick=doLogout;function toggleAccountPanel(e){const btn=e.target.closest('#authChange');if(!btn)return;e.preventDefault();e.stopPropagation();const a=getAuth();if(!a)return;authExpanded=!authExpanded;const panel=$('authFields');panel.hidden=!authExpanded;panel.style.display=authExpanded?'block':'none';btn.textContent=authExpanded?'닫기':'계정 변경';btn.setAttribute('aria-expanded',String(authExpanded));if(authExpanded){$('authName').value=a.name||'';$('authCar').value=a.car||'';$('authPin').value='';}}document.addEventListener('click',toggleAccountPanel,true);
 function queueRecord(op,entry){const q=LG('wm_outbox')||[];const a=getAuth();const uid=entry&&entry.uid?entry.uid:'';const name=(entry&&entry.name)||(a&&a.name)||$('nm').value;const car=(entry&&entry.car)||(a&&a.car)||$('car').value;if(!name||!car||name==='__new'||car==='__new')return;if(op==='upsert'&&uid){const i=q.findIndex(x=>x.op==='upsert'&&x.entry&&x.entry.uid===uid&&x.name===name&&x.car===car);if(i>=0)q.splice(i,1)}q.push({qid:makeUid(),op,uid,entry:entry?JSON.parse(JSON.stringify(entry)):null,name,car,at:Date.now()});LS('wm_outbox',q)}
 function renderRecordManager(){const box=$('recManager');if(!box)return;const a=getAuth();if(!a){box.textContent='서버 기록은 로그인 후 동기화됩니다. 이 기기의 기존 기록은 그대로 보존됩니다.';return}
   const L=(LG('log')||[]).filter(e=>e.name===a.name&&String(e.car||'')===String(a.car)).slice(-8).reverse();box.innerHTML='';
