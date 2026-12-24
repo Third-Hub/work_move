@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>업무이동 문구 v2.4.12</title>
+<title>업무이동 문구 v2.4.13</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2b6df6">
 <link rel="icon" href="icon-192.png">
@@ -30,10 +30,10 @@ textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;
 .mr input{flex:1;min-width:0}.mr button{width:auto;flex:0 0 56px;padding:10px 4px;background:var(--card);color:var(--fg);border:1px solid var(--bd)}.mr button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 #cat button{min-width:0;padding:8px 4px;font-size:14px}
 </style></head><body>
-<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><b>업무이동 문구</b><span style="color:var(--mu);font-size:13px">v2.4.12</span></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><b>업무이동 문구</b><span style="color:var(--mu);font-size:13px">v2.4.13</span></div>
 <button id="inst" class="s" hidden style="margin-bottom:8px">📲 홈 화면에 앱으로 설치</button>
 <div class="c" id="authPanel">
-<div id="authCompact" class="authCompact" hidden><span id="authCompactStatus">로그인 확인됨</span><button type="button" class="s" id="authChange" aria-controls="authFields" aria-expanded="false">계정 변경</button></div>
+<div id="authCompact" class="authCompact"><span id="authCompactStatus">로그인 확인이 필요합니다</span><button type="button" class="s" id="authChange" aria-controls="authFields" aria-expanded="true">계정 변경</button></div>
 <div id="authFields"><h2>사용자 인증 · 서버 기록 동기화</h2>
 <div class="r"><input id="authName" placeholder="담당자 이름" autocomplete="name"><input id="authCar" placeholder="차량번호" inputmode="numeric"></div>
 <div class="r"><input id="authPin" type="password" inputmode="numeric" maxlength="6" placeholder="개인 PIN 6자리" autocomplete="current-password"><button id="authLogin">로그인</button></div>
@@ -106,6 +106,7 @@ textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;
 <button class="s" id="ld" style="margin-top:8px;font-size:13px;padding:6px">내보낸 기록 지우기</button>
 </details>
 <details class="c"><summary style="cursor:pointer;color:var(--mu);font-size:13px">변경 내역</summary><div style="font-size:13px;color:var(--mu);margin-top:6px">
+<b>v2.4.13</b> 미인증·만료 상태에서도 계정 변경 버튼 상시 표시<br>
 <b>v2.4.12</b> 계정 변경 토글 안정화, 로그인 응답 검증 및 연결 오류 처리 개선<br>
 <b>v2.4.10</b> 계정 변경 표시 안정화, 인원 추가 위치 조정 및 모바일 화면 수정<br>
 <b>v2.4.7</b> 날짜 표시 단일화, 이름·차량·두 번째 이름 순서, 문구 버튼 한 줄 정렬<br>
@@ -567,7 +568,7 @@ function buildLog(fmt){
     const cols=['ts','t','sheet','date','name','name2','car','km','org','stp','st','en','nx','text'],q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
     body='\ufeff'+[cols.join(',')].concat(L.map(e=>cols.map(c=>q(e[c])).join(','))).join('\r\n');type='text/csv';ext='csv';
   }else{
-    body=JSON.stringify({app:'업무이동 문구',version:'2.4.12',schema:1,name:me,month:ym,exported:stamp(),entries:L},null,1);type='application/json';ext='json';
+    body=JSON.stringify({app:'업무이동 문구',version:'2.4.13',schema:1,name:me,month:ym,exported:stamp(),entries:L},null,1);type='application/json';ext='json';
   }
   return{ym,body,type,fn:`업무로그_${me}_${ym}.${ext}`};
 }
@@ -618,7 +619,7 @@ async function apiJson(action,data={},authOverride=getAuth()){
 }
 let authExpanded=false;
 function authIsValid(a){return !!(a&&a.name&&a.car&&a.token&&a.expires_at&&Number.isFinite(Date.parse(a.expires_at))&&Date.parse(a.expires_at)>Date.now())}
-function renderAuthUI(){const a=getAuth(),valid=authIsValid(a),compact=$('authCompact'),fields=$('authFields'),btn=$('authChange');if(!valid)authExpanded=false;compact.hidden=!valid;fields.hidden=valid&&!authExpanded;fields.setAttribute('aria-hidden',String(fields.hidden));btn.textContent=authExpanded?'닫기':'계정 변경';btn.setAttribute('aria-expanded',String(valid&&authExpanded));if(valid)$('authCompactStatus').textContent=`로그인 확인됨 · ${a.name} · ${a.car}`;}
+function renderAuthUI(){const a=getAuth(),valid=authIsValid(a),compact=$('authCompact'),fields=$('authFields'),btn=$('authChange');if(!valid)authExpanded=false;compact.hidden=false;fields.hidden=valid&&!authExpanded;fields.setAttribute('aria-hidden',String(fields.hidden));btn.textContent=authExpanded?'닫기':'계정 변경';btn.setAttribute('aria-expanded',String(!fields.hidden));$('authCompactStatus').textContent=valid?`로그인 확인됨 · ${a.name} · ${a.car}`:(a?'인증 만료 · 다시 로그인하세요':'로그인 필요 · 계정을 선택하세요');}
 function setAuth(a){LS('wm_auth',a);authExpanded=false;$('authName').value=a.name;$('authCar').value=a.car;$('authPin').value='';renderAuthUI();authMessage(`인증됨: ${a.name} · ${a.car} / 서버 기록 동기화 대기`)}
 function applyIdentity(){const a=getAuth();if(!a)return;const name=a.name,car=a.car;
   if(!$('nm').querySelector(`option[value="${CSS.escape(name)}"]`))$('nm').add(new Option(name,name));$('nm').value=name;onName();
@@ -645,7 +646,7 @@ async function doAuth(action){
 }
 $('authLogin').onclick=()=>doAuth('auth_login');$('authEnroll').onclick=()=>doAuth('auth_enroll');
 async function doLogout(){const a=getAuth();if(a){try{await apiJson('auth_logout')}catch(e){}}LS('wm_auth',null);authExpanded=false;$('authPin').value='';$('authInvite').value='';renderAuthUI();authMessage('로그아웃했습니다. 로컬에 아직 동기화되지 않은 기록은 기기에 남아 있습니다.')}
-$('authLogout').onclick=doLogout;$('authChange').onclick=(e)=>{e.preventDefault();e.stopPropagation();const a=getAuth();if(!authIsValid(a)){authExpanded=false;renderAuthUI();return}authExpanded=!authExpanded;if(authExpanded){$('authName').value=a.name;$('authCar').value=a.car;$('authPin').value='';$('authInvite').value='';}renderAuthUI();if(authExpanded)$('authName').focus();};
+$('authLogout').onclick=doLogout;$('authChange').onclick=(e)=>{e.preventDefault();e.stopPropagation();const a=getAuth();if(!authIsValid(a)){authExpanded=false;renderAuthUI();authMessage('로그인할 계정의 이름과 차량번호, PIN을 입력하세요.');$('authName').focus();return}authExpanded=!authExpanded;if(authExpanded){$('authName').value=a.name;$('authCar').value=a.car;$('authPin').value='';$('authInvite').value='';}renderAuthUI();if(authExpanded)$('authName').focus();};
 function queueRecord(op,entry){const q=LG('wm_outbox')||[];const a=getAuth();const uid=entry&&entry.uid?entry.uid:'';const name=(entry&&entry.name)||(a&&a.name)||$('nm').value;const car=(entry&&entry.car)||(a&&a.car)||$('car').value;if(!name||!car||name==='__new'||car==='__new')return;if(op==='upsert'&&uid){const i=q.findIndex(x=>x.op==='upsert'&&x.entry&&x.entry.uid===uid&&x.name===name&&x.car===car);if(i>=0)q.splice(i,1)}q.push({qid:makeUid(),op,uid,entry:entry?JSON.parse(JSON.stringify(entry)):null,name,car,at:Date.now()});LS('wm_outbox',q)}
 function renderRecordManager(){const box=$('recManager');if(!box)return;const a=getAuth();if(!a){box.textContent='서버 기록은 로그인 후 동기화됩니다. 이 기기의 기존 기록은 그대로 보존됩니다.';return}
   const L=(LG('log')||[]).filter(e=>e.name===a.name&&String(e.car||'')===String(a.car)).slice(-8).reverse();box.innerHTML='';
