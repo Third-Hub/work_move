@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>업무이동 문구 v2.4.11</title>
+<title>업무이동 문구 v2.4.12</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2b6df6">
 <link rel="icon" href="icon-192.png">
@@ -30,7 +30,7 @@ textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;
 .mr input{flex:1;min-width:0}.mr button{width:auto;flex:0 0 56px;padding:10px 4px;background:var(--card);color:var(--fg);border:1px solid var(--bd)}.mr button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 #cat button{min-width:0;padding:8px 4px;font-size:14px}
 </style></head><body>
-<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><b>업무이동 문구</b><span style="color:var(--mu);font-size:13px">v2.4.11</span></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><b>업무이동 문구</b><span style="color:var(--mu);font-size:13px">v2.4.12</span></div>
 <button id="inst" class="s" hidden style="margin-bottom:8px">📲 홈 화면에 앱으로 설치</button>
 <div class="c" id="authPanel">
 <div id="authCompact" class="authCompact" hidden><span id="authCompactStatus">로그인 확인됨</span><button type="button" class="s" id="authChange" aria-controls="authFields" aria-expanded="false">계정 변경</button></div>
@@ -106,7 +106,7 @@ textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;
 <button class="s" id="ld" style="margin-top:8px;font-size:13px;padding:6px">내보낸 기록 지우기</button>
 </details>
 <details class="c"><summary style="cursor:pointer;color:var(--mu);font-size:13px">변경 내역</summary><div style="font-size:13px;color:var(--mu);margin-top:6px">
-<b>v2.4.11</b> 계정 변경 토글 안정화, 로그인 응답 검증 및 연결 오류 처리 개선<br>
+<b>v2.4.12</b> 계정 변경 토글 안정화, 로그인 응답 검증 및 연결 오류 처리 개선<br>
 <b>v2.4.10</b> 계정 변경 표시 안정화, 인원 추가 위치 조정 및 모바일 화면 수정<br>
 <b>v2.4.7</b> 날짜 표시 단일화, 이름·차량·두 번째 이름 순서, 문구 버튼 한 줄 정렬<br>
 <b>v2.4.3</b> 모바일 문구 영역 정리: 납품·완료 구분 드롭다운 분리, 기타 메뉴에 원흥·화물·일영 통합, 원흥 상차 선택일 이후 영업일 3일까지 조회<br>
@@ -567,7 +567,7 @@ function buildLog(fmt){
     const cols=['ts','t','sheet','date','name','name2','car','km','org','stp','st','en','nx','text'],q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
     body='\ufeff'+[cols.join(',')].concat(L.map(e=>cols.map(c=>q(e[c])).join(','))).join('\r\n');type='text/csv';ext='csv';
   }else{
-    body=JSON.stringify({app:'업무이동 문구',version:'2.4.11',schema:1,name:me,month:ym,exported:stamp(),entries:L},null,1);type='application/json';ext='json';
+    body=JSON.stringify({app:'업무이동 문구',version:'2.4.12',schema:1,name:me,month:ym,exported:stamp(),entries:L},null,1);type='application/json';ext='json';
   }
   return{ym,body,type,fn:`업무로그_${me}_${ym}.${ext}`};
 }
@@ -610,8 +610,8 @@ setInterval(fiAge,60000);document.addEventListener('visibilitychange',fiAge);
 const nasShow=t=>{$('nst').textContent=t};
 // GitHub Pages frontend calls the NAS API cross-origin. No NAS credentials or PIN are stored here.
 function authMessage(t){$('authStatus').textContent=t}
-async function apiJson(action,data={}){
-  const a=getAuth(),headers={'Content-Type':'application/json'};if(a&&a.token)headers.Authorization='Bearer '+a.token;
+async function apiJson(action,data={},authOverride=getAuth()){
+  const a=authOverride,headers={'Content-Type':'application/json'};if(a&&a.token)headers.Authorization='Bearer '+a.token;
   const r=await fetch(API_URL,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',headers,body:JSON.stringify({action,...data})});
   let j={};try{j=await r.json()}catch(e){}
   if(!r.ok||!j.success)throw new Error(j.message||('서버 오류 (HTTP '+r.status+')'));return j;
@@ -652,15 +652,46 @@ function renderRecordManager(){const box=$('recManager');if(!box)return;const a=
   const q=LG('wm_outbox')||[];const label=document.createElement('div');label.style.color='var(--mu)';label.textContent=`${a.name} · ${a.car} / 서버 대기 ${q.length}건`;box.appendChild(label);
   L.forEach(e=>{const row=document.createElement('div');row.className='rw';row.style.cssText='border-top:1px solid var(--bd);padding:6px 0;gap:5px';const txt=document.createElement('span');txt.style.cssText='flex:1;min-width:0;white-space:pre-wrap';txt.textContent=`${e.ts||''} · ${e.t==='move'?'이동':'원가'} · ${(e.text||'').slice(0,90)}`;const edit=document.createElement('button');edit.className='mv';edit.textContent='수정';edit.onclick=()=>{const v=prompt('기록 내용을 수정하세요.',e.text||'');if(v===null)return;e.text=v;e.updated_at=new Date().toISOString();const all=LG('log')||[];const i=all.findIndex(x=>x.uid===e.uid);if(i>=0)all[i]=e;LS('log',all);queueRecord('upsert',e);lgUI();syncRecords()};const del=document.createElement('button');del.className='mv';del.textContent='삭제';del.onclick=()=>{if(!confirm('이 기록을 삭제할까요?'))return;LS('log',(LG('log')||[]).filter(x=>x.uid!==e.uid));queueRecord('delete',{uid:e.uid});lgUI();syncRecords()};row.append(txt,edit,del);box.appendChild(row)});
 }
-let syncBusy=false;
-async function syncRecords(){if(syncBusy||!navigator.onLine||!getAuth())return;syncBusy=true;try{
-  const a=getAuth(),before=await apiJson('records_list'),known=new Set((before.records||[]).map(e=>e.uid));
-  const local=(LG('log')||[]).filter(e=>e.name===a.name&&String(e.car||'')===String(a.car)&&e.uid&&!known.has(e.uid));
-  local.forEach(e=>queueRecord('upsert',e));
-  let q=LG('wm_outbox')||[];while(true){const i=q.findIndex(x=>x.name===a.name&&String(x.car)===String(a.car));if(i<0)break;const op=q[i];if(op.op==='upsert')await apiJson('records_upsert',{entry:op.entry});else if(op.op==='delete')await apiJson('records_delete',{uid:op.uid});q.splice(i,1);LS('wm_outbox',q)}
-  const j=await apiJson('records_list');const all=LG('log')||[];const mine=all.filter(e=>e.name===getAuth().name&&String(e.car||'')===String(getAuth().car));const map=new Map(mine.filter(e=>e.uid).map(e=>[e.uid,e]));
-  (j.records||[]).forEach(e=>{if(!map.has(e.uid))map.set(e.uid,e)});const other=all.filter(e=>!(e.name===getAuth().name&&String(e.car||'')===String(getAuth().car)));LS('log',other.concat([...map.values()]));lgUI();authMessage(`인증됨: ${getAuth().name} · ${getAuth().car} / 서버 동기화 완료 (${(j.records||[]).length}건)`);
- }catch(e){authMessage('서버 연결이 안 되어 로컬에 보관 중입니다. 연결되면 다시 동기화합니다. '+e.message)}finally{syncBusy=false}}
+let syncBusy=false,syncAgain=false;
+function sameAuth(a,b){return !!(a&&b&&a.token&&b.token&&a.token===b.token&&a.name===b.name&&String(a.car||'')===String(b.car||''))}
+async function syncRecords(){
+  const a=getAuth();
+  if(syncBusy){if(navigator.onLine&&authIsValid(a))syncAgain=true;return}
+  if(!navigator.onLine||!authIsValid(a))return;
+  const isCurrent=()=>sameAuth(a,getAuth());
+  syncBusy=true;
+  try{
+    const before=await apiJson('records_list',{},a);
+    if(!isCurrent())return;
+    const known=new Set((before.records||[]).map(e=>e.uid));
+    const local=(LG('log')||[]).filter(e=>e.name===a.name&&String(e.car||'')===String(a.car)&&e.uid&&!known.has(e.uid));
+    local.forEach(e=>queueRecord('upsert',e));
+    while(true){
+      if(!isCurrent())return;
+      const q=LG('wm_outbox')||[],i=q.findIndex(x=>x.name===a.name&&String(x.car)===String(a.car));
+      if(i<0)break;
+      const op=q[i];
+      if(op.op==='upsert')await apiJson('records_upsert',{entry:op.entry},a);
+      else if(op.op==='delete')await apiJson('records_delete',{uid:op.uid},a);
+      if(!isCurrent())return;
+      const latest=LG('wm_outbox')||[],removeIndex=latest.findIndex(x=>x.qid===op.qid);
+      if(removeIndex>=0){latest.splice(removeIndex,1);LS('wm_outbox',latest)}
+    }
+    if(!isCurrent())return;
+    const j=await apiJson('records_list',{},a);
+    if(!isCurrent())return;
+    const all=LG('log')||[],mine=all.filter(e=>e.name===a.name&&String(e.car||'')===String(a.car));
+    const map=new Map(mine.filter(e=>e.uid).map(e=>[e.uid,e]));
+    (j.records||[]).forEach(e=>{if(!map.has(e.uid))map.set(e.uid,e)});
+    const other=all.filter(e=>!(e.name===a.name&&String(e.car||'')===String(a.car)));
+    LS('log',other.concat([...map.values()]));lgUI();
+    if(isCurrent())authMessage(`인증됨: ${a.name} · ${a.car} / 서버 동기화 완료 (${(j.records||[]).length}건)`);
+  }catch(e){if(isCurrent())authMessage('서버 연결이 안 되어 로컬에 보관 중입니다. 연결되면 다시 동기화합니다. '+e.message)}
+  finally{
+    syncBusy=false;
+    if(syncAgain){syncAgain=false;if(navigator.onLine&&authIsValid(getAuth()))void syncRecords()}
+  }
+}
 window.addEventListener('online',()=>{syncRecords();if(getAuth())nasLoad(true)});
 async function nasLoad(silent=false){
   if(!navigator.onLine){nasShow('오프라인입니다. 마지막으로 내려받은 자료로 작업할 수 있습니다.');return}
