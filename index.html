@@ -609,7 +609,7 @@ function fiAge(){
 setInterval(fiAge,60000);document.addEventListener('visibilitychange',fiAge);
 const nasShow=t=>{$('nst').textContent=t};
 // GitHub Pages frontend calls the NAS API cross-origin. No NAS credentials or PIN are stored here.
-function authMessage(t){$('authStatus').textContent=t}
+function authMessage(t){$('authStatus').textContent=t;const s=$('authCompactStatus');if(s&&authIsValid(getAuth()))s.textContent=t}
 async function apiJson(action,data={},authOverride=getAuth()){
   const a=authOverride,headers={'Content-Type':'application/json'};if(a&&a.token)headers.Authorization='Bearer '+a.token;
   const r=await fetch(API_URL,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',headers,body:JSON.stringify({action,...data})});
