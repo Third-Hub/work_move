@@ -673,9 +673,9 @@ async function syncRecords(){
       const op=q[i];
       if(op.op==='upsert')await apiJson('records_upsert',{entry:op.entry},a);
       else if(op.op==='delete')await apiJson('records_delete',{uid:op.uid},a);
-      if(!isCurrent())return;
       const latest=LG('wm_outbox')||[],removeIndex=latest.findIndex(x=>x.qid===op.qid);
       if(removeIndex>=0){latest.splice(removeIndex,1);LS('wm_outbox',latest)}
+      if(!isCurrent())return
     }
     if(!isCurrent())return;
     const j=await apiJson('records_list',{},a);
