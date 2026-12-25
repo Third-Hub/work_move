@@ -34,7 +34,8 @@ textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;
 <button id="inst" class="s" hidden style="margin-bottom:8px">📲 홈 화면에 앱으로 설치</button>
 <div class="c" id="authPanel">
 <div id="authCompact" class="authCompact"><span id="authCompactStatus">로그인 필요</span><button type="button" class="s" id="authChange" aria-controls="authFields" aria-expanded="false">계정 변경</button></div>
-<div id="authFields" hidden><h2>사용자 인증 · 서버 기록 동기화</h2>
+<h2>사용자 인증 · 서버 기록 동기화</h2>
+<div id="authFields" hidden>
 <div class="r"><input id="authName" placeholder="담당자 이름" autocomplete="name"><input id="authCar" placeholder="차량번호" inputmode="numeric"></div>
 <div class="r"><input id="authPin" type="password" inputmode="numeric" maxlength="6" placeholder="개인 PIN 6자리" autocomplete="current-password"><button id="authLogin">로그인</button></div>
 <div class="r"><input id="authInvite" placeholder="최초 등록코드 (처음 한 번만)"><button class="s" id="authEnroll">최초 PIN 등록</button></div>
@@ -612,7 +613,7 @@ function fiAge(){
 setInterval(fiAge,60000);document.addEventListener('visibilitychange',fiAge);
 const nasShow=t=>{$('nst').textContent=t};
 // GitHub Pages frontend calls the NAS API cross-origin. No NAS credentials or PIN are stored here.
-function authMessage(t){$('authStatus').textContent=t;const s=$('authCompactStatus');if(s&&authIsValid(getAuth()))s.textContent=t}
+function authMessage(t){$('authStatus').textContent=t}
 async function apiJson(action,data={},authOverride=getAuth()){
   const a=authOverride,headers={'Content-Type':'application/json'};if(a&&a.token)headers.Authorization='Bearer '+a.token;
   const r=await fetch(API_URL,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',headers,body:JSON.stringify({action,...data})});
