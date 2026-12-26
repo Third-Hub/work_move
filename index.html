@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>업무이동 문구 v2.4.18</title>
+<title>업무이동 문구 v2.3</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2b6df6">
 <link rel="icon" href="icon-192.png">
@@ -21,32 +21,151 @@ button{background:var(--ac);color:#fff;border:0;font-weight:600}button.s{backgro
 .st{display:block;padding:10px;border:1px solid var(--bd);border-radius:8px;margin-bottom:6px;cursor:pointer}
 .st.on{border-color:var(--ac);outline:2px solid var(--ac)}.st small{display:block;color:var(--mu)}
 .chip{display:inline-block;width:auto;margin:0 6px 6px 0;padding:6px 12px;border-radius:99px;background:var(--bg);color:var(--fg);border:1px solid var(--ac)}
-textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;align-items:center}.hl{border-color:var(--ac)!important;color:var(--ac)!important}.mv{width:auto;padding:4px 10px;display:inline-block;margin:6px 6px 0 0;font-size:14px;background:var(--bg);color:var(--fg);border:1px solid var(--bd)}#m{color:var(--mu);font-size:13px}
+textarea{min-height:90px}#out{min-height:70px}.rw{display:flex;justify-content:space-between;gap:6px;align-items:center}.hl{border-color:var(--ac)!important;color:var(--ac)!important}.mv{width:auto;padding:4px 10px;display:inline-block;margin:6px 6px 0 0;font-size:14px;background:var(--bg);color:var(--fg);border:1px solid var(--bd)}#m{color:var(--mu);font-size:13px}
 .tabs{display:flex;gap:6px;position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0;margin-bottom:6px}
 .tabs button{background:var(--card);color:var(--fg);border:1px solid var(--bd)}.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
-.authCompact[hidden]{display:none!important}#authFields[hidden]{display:none!important}.authCompact{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--mu)}.authCompact button{width:auto;flex:0 0 auto;padding:6px 10px;font-size:12px}.qnav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px}.qnav button{width:34px;height:32px;flex:0 0 34px;padding:0;font-size:20px;background:var(--card);color:var(--fg);border:1px solid var(--bd)}.qdate{flex:1;text-align:center;min-width:0}.qdate b{display:block;font-size:14px;white-space:nowrap}.qdate small{display:block;color:var(--mu);font-size:11px}.profileRow{display:flex;gap:5px}.profileRow select{flex:1 1 0;min-width:0;padding:9px 3px;font-size:12px}
-.sg#cat{display:flex;flex-wrap:nowrap;gap:5px}.sg#cat button{flex:1 1 0;width:0;white-space:nowrap;padding:8px 2px;font-size:13px}
+.sg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.sg button{width:auto;flex:1;min-width:80px;background:var(--card);color:var(--fg);border:1px solid var(--bd);padding:8px 6px;font-size:14px}.sg button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 .mr{display:flex;gap:8px;align-items:center;margin-bottom:8px}.mr>b{flex:0 0 40px}
 .mr input{flex:1;min-width:0}.mr button{width:auto;flex:0 0 56px;padding:10px 4px;background:var(--card);color:var(--fg);border:1px solid var(--bd)}.mr button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 #cat button{min-width:0;padding:8px 4px;font-size:14px}
+
+#authPanel .auth-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#authPanel .auth-head h2{margin:0}
+#authPanel .auth-row{display:grid;gap:8px;margin:8px 0}
+#authPanel .auth-first{grid-template-columns:repeat(3,minmax(0,1fr))}
+#authPanel .auth-second{grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr))}
+#authPanel .auth-row input,#authPanel .auth-row button{min-width:0;width:100%;box-sizing:border-box}
+@media(max-width:560px){
+#authPanel .auth-first{grid-template-columns:repeat(3,minmax(0,1fr))}
+#authPanel .auth-second{grid-template-columns:repeat(2,minmax(0,1fr))}
+#authPanel .auth-row{gap:6px}
+#authPanel .auth-row input,#authPanel .auth-row button{font-size:12px;padding:9px 4px}
+}
+
+/* 인증 화면 정돈 */
+#authActions{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:8px;margin-bottom:8px
+}
+#authActions button{
+ flex:1;width:auto;margin:0;height:38px;
+ font-size:13px;font-weight:600
+}
+#authPanel .auth-head{margin-bottom:7px}
+#authPanel .auth-head h2{
+ font-size:14px;font-weight:600;white-space:nowrap;
+ margin:0;line-height:1.4
+}
+#authPanel .auth-row{
+ gap:7px;margin:7px 0
+}
+#authPanel .auth-first{
+ grid-template-columns:1fr 1fr 1fr
+}
+#authPanel .auth-second{
+ grid-template-columns:1.5fr 1fr 1fr 1fr
+}
+#authPanel .auth-row input{
+ height:40px;padding:8px 10px;
+ font-size:13px;min-width:0
+}
+#authPanel .auth-row button{
+ height:40px;padding:6px 3px;
+ font-size:12px;font-weight:600;
+ white-space:nowrap;min-width:0
+}
+#authPanel #authInvite{font-size:12px}
+#authPanel #authStatus{
+ font-size:11px!important;
+ margin-top:5px;line-height:1.5
+}
+@media(max-width:400px){
+ #authPanel .auth-row{gap:4px}
+ #authPanel .auth-row input{padding:6px;font-size:12px}
+ #authPanel .auth-row button{font-size:11px}
+ #authPanel .auth-second{grid-template-columns:1.35fr 1fr 1fr 1fr}
+}
+
+#authActions{align-items:center}
+#authActions #authCompactStatus{flex:1;min-width:0;font-size:12px;color:var(--mu);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 인증 UI 간결화 */
+#authActions button[hidden],#authPanel .auth-row[hidden]{display:none!important}
+#authActions #authLogout{flex:0 0 76px;width:76px}
+#authPanel .auth-first{grid-template-columns:1.15fr .85fr 1fr .72fr}
+#authPanel .auth-second{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+@media(max-width:560px){
+ #authPanel .auth-first{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #authPanel .auth-second{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+}
+
+
+.excel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.excel-head h2{margin:0;flex:0 0 auto}
+.qnav{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:190px}
+.qnav button{width:34px;height:32px;flex:0 0 34px;padding:0;font-size:20px;background:var(--card);color:var(--fg);border:1px solid var(--bd)}
+.qdate{flex:1;text-align:center;min-width:0}
+.qdate b{display:block;font-size:13px;white-space:nowrap}
+.fileStatus{display:flex;align-items:center;gap:8px;min-width:0;margin:4px 0 8px;white-space:nowrap;overflow:hidden}
+.fileStatus #nst{display:none}
+.fileStatus #fi{flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;text-overflow:clip;white-space:nowrap;margin:0}
+.fileStatus #fi,.fileStatus #nst{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0}
+
+
+/* v2.4.18-style Excel header */
+.excel-head{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;margin:0 0 8px}
+.excel-title{display:flex;align-items:baseline;gap:7px;flex:1;min-width:0}
+.excel-title h2{margin:0;white-space:nowrap;flex:0 0 auto}
+.excel-title input[type=file]{flex:0 0 220px;width:220px;min-width:0;padding:7px 2px;font-size:11px}
+.excel-title #fi{display:block;flex:1;min-width:0;max-width:100%;font-size:11px!important;color:var(--mu);white-space:nowrap;overflow-x:auto;overflow-y:hidden;text-overflow:clip;margin:0;-webkit-overflow-scrolling:touch}
+.excel-head .qnav{flex:0 0 auto;min-width:0}
+#sh{display:none!important}
+
+
+/* v2.4.18 layout */
+.fileRow{display:flex;align-items:center;gap:5px;margin-bottom:8px}
+.fileRow input[type=file]{flex:1 1 0;min-width:0;width:0;padding:8px 4px;font-size:12px}
+.fileRow button{flex:0 0 auto}
+.profileRow{display:flex;gap:5px;align-items:center}
+.profileRow select{flex:1 1 0;min-width:0;width:0;padding:9px 3px;font-size:12px}
+.profileRow #xr{flex:1 1 0}
+.profileRow #xr input{flex:1 1 0;width:0}
+.profileRow #sh[hidden]{display:none!important}
+
+
+/* 파일 선택 + 축약 파일명 + 갱신 */
+.fileRow{display:flex;align-items:center;gap:6px;width:100%;margin:0 0 8px}
+.fileRow input[type=file]{flex:0 0 112px;width:112px;min-width:0;padding:7px 2px;font-size:11px}
+.fileRow #fi{display:block;flex:1 1 0;min-width:0;margin:0;padding:0;font-size:12px!important;color:var(--mu);white-space:nowrap;overflow-x:auto;overflow-y:hidden;text-overflow:clip;-webkit-overflow-scrolling:touch}
+.fileRow #nb{flex:0 0 auto;width:auto;white-space:nowrap;padding:10px 9px;font-size:12px}
+\n
+.excel-title{align-items:center;gap:8px}
+.excel-title #pickFile{flex:0 0 auto;width:auto;white-space:nowrap;padding:8px 10px;font-size:12px}
+.excel-title #f[hidden]{display:none!important}
+.fileRow{display:flex;align-items:center;gap:7px;width:100%;margin:0 0 8px}
+.fileRow .autoTag{flex:0 0 auto;padding:4px 7px;border:1px solid var(--bd);border-radius:6px;color:var(--mu);font-size:11px;white-space:nowrap}
+.fileRow #fi{flex:1 1 0;min-width:0;overflow-x:auto;white-space:nowrap;font-size:12px!important;color:var(--mu);margin:0;padding:0}
+.fileRow #nb{flex:0 0 auto;width:auto;white-space:nowrap;padding:8px 9px;font-size:12px}
+@media(max-width:360px){.excel-title #pickFile{padding:7px 7px;font-size:11px}.fileRow{gap:5px}.fileRow .autoTag{padding:4px 5px}}
+
+/* v2.3: extra-name row fit adjustment */
+.profileRow select{flex:.92 1 0}
+.profileRow #xr{flex:1.24 1 0}
+
 </style></head><body>
-<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><b>업무이동 문구</b><span style="color:var(--mu);font-size:13px">v2.4.18</span></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><b>업무이동 문구</b><span style="color:var(--mu);font-size:13px">v2.3</span></div>
 <button id="inst" class="s" hidden style="margin-bottom:8px">📲 홈 화면에 앱으로 설치</button>
+<div id="authActions"><span id="authCompactStatus">로그인 필요</span><button class="s" id="authLogout" type="button" hidden>로그아웃</button></div>
 <div class="c" id="authPanel">
-<div id="authCompact" class="authCompact"><span id="authCompactStatus">로그인 필요</span><button type="button" class="s" id="authChange" aria-controls="authFields" aria-expanded="false">계정 변경</button></div>
-<h2>사용자 인증 · 서버 기록 동기화</h2>
-<div id="authFields" hidden>
-<div class="r"><input id="authName" placeholder="담당자 이름" autocomplete="name"><input id="authCar" placeholder="차량번호" inputmode="numeric"></div>
-<div class="r"><input id="authPin" type="password" inputmode="numeric" maxlength="6" placeholder="개인 PIN 6자리" autocomplete="current-password"><button id="authLogin">로그인</button></div>
-<div class="r"><input id="authInvite" placeholder="최초 등록코드 (처음 한 번만)"><button class="s" id="authEnroll">최초 PIN 등록</button></div>
-<div class="r"><button class="s" id="authLogout">로그아웃</button></div>
-<div id="authStatus" style="font-size:12px;color:var(--mu)">온라인 최초 사용 시 이름·차량번호를 관리자에게 등록한 뒤 PIN을 설정하세요. NAS가 연결되지 않아도 저장된 앱과 자료는 계속 사용할 수 있습니다.</div></div></div>
-<div class="c">
-<div class="rw" style="align-items:center;margin-bottom:8px"><h2 style="margin:0">1. 월별 엑셀</h2><div class="qnav" style="padding:0;gap:5px;flex:0 0 auto"><button type="button" id="qdayPrev" aria-label="이전 영업일">−</button><div class="qdate"><b id="qdayLabel">오늘</b></div><button type="button" id="qdayNext" aria-label="다음 영업일">＋</button></div></div>
-<div class="r fileRow"><input type="file" id="f" accept=".xlsx,.xlsm"><button id="nb" class="s" style="flex:0 0 auto;width:auto;white-space:nowrap;padding:10px 12px">↻ 최신 자료 갱신</button></div>
-<div id="fi" style="color:var(--mu);font-size:13px;margin:6px 0"></div>
-<div id="nst" role="status" aria-live="polite" style="white-space:pre-wrap;font-size:12px;color:var(--mu);margin-bottom:8px">서버 자료를 자동으로 확인합니다.</div>
-<div class="r profileRow"><select id="nm" aria-label="이름"></select><select id="car" aria-label="차량번호"></select><select id="nm2" aria-label="두 번째 이름"></select><div id="xr" class="r" hidden style="margin:0;gap:4px;min-width:0"><input id="xi" style="min-width:0;padding:8px 5px;font-size:12px"><button id="xb" style="flex:0 0 48px;width:48px;padding:8px 3px;font-size:12px">추가</button></div><select id="sh" aria-label="월별 자료" hidden></select></div></div>
+<div id="authFields">
+<div class="auth-row auth-first"><input id="authName" placeholder="담당자 이름" autocomplete="name"><input id="authCar" placeholder="차량번호" inputmode="numeric"><input id="authPin" type="password" inputmode="numeric" maxlength="6" placeholder="개인 PIN 6자리" autocomplete="current-password"><button id="authLogin">로그인</button></div>
+<div class="auth-row auth-second" id="authEnrollRow" hidden><input id="authInvite" placeholder="최초 등록코드 (처음 한 번만)"><button class="s" id="authEnroll">최초 PIN 등록</button></div>
+</div></div>
+<div class="c"><div class="excel-head"><div class="excel-title"><h2>1. 월별</h2><button id="pickFile" class="s" type="button">직접 파일 선택</button><input type="file" id="f" accept=".xlsx,.xlsm" hidden></div><div class="qnav"><button id="qdayPrev" type="button">−</button><div class="qdate"><b id="qdayLabel"></b></div><button id="qdayNext" type="button">＋</button></div></div>
+<div id="nst" hidden></div>
+<div class="r fileRow"><span class="autoTag">서버 자동</span><div id="fi"></div><button id="nb" class="s">↻ 갱신</button></div>
+<div class="r profileRow"><select id="car" aria-label="차량번호"></select><select id="nm" aria-label="이름"></select><select id="nm2" aria-label="두 번째 이름"></select><div id="xr" class="r" style="margin:0;gap:4px;min-width:0"><input id="xi" placeholder="추가할 이름" style="min-width:0;padding:8px 5px;font-size:12px"><button id="xb" style="flex:0 0 48px;width:48px;padding:8px 3px;font-size:12px">추가</button></div><select id="sh" aria-label="월별 자료" hidden></select></div></div>
+
 <div class="tabs"><button id="t1" class="on">업무이동</button><button id="t2">원가산정</button></div>
 <div id="p1">
 <div class="c"><h2>2. 방금 끝낸 곳 (▲▼ 순서 변경)</h2><select id="sc" style="margin-bottom:8px"></select><div id="ls"></div>
@@ -56,15 +175,15 @@ textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;
 <div id="cm" style="color:var(--mu);font-size:13px"></div>
 </div>
 
-<div class="c"><div class="rw"><h2 style="margin:0">3. 계기판 km</h2><button class="s" id="kc" hidden style="width:auto;padding:4px 8px;font-size:12px">이 차량 km 기록 삭제</button></div>
+<div class="c">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px"><div style="display:flex;align-items:baseline;gap:7px;min-width:0"><h2 style="margin:0;white-space:nowrap">3. 계기판 km</h2><span aria-hidden="true" style="display:inline-block;width:1px;height:14px;background:var(--bd);flex:0 0 1px"></span><span id="kw" style="font-size:12px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0"></span></div><button class="s" id="kc" hidden style="width:auto;padding:4px 10px;font-size:13px;white-space:nowrap">이 차량 km 기록 삭제</button></div>
 <div class="r"><input id="km" inputmode="numeric" placeholder="계기판 km"><button class="s" id="cam" style="flex:0 0 90px">📷 촬영</button><button class="s" id="alb" style="flex:0 0 90px">🖼 앨범</button></div>
 <input type="file" id="ph" accept="image/*" capture="environment" hidden><input type="file" id="ph2" accept="image/*" hidden>
 <div id="ch"></div><div id="m" style="color:var(--mu);font-size:13px"></div>
-<div id="kw" style="font-size:13px;margin-top:6px"></div></div>
+</div>
 
 <div class="c"><h2>4. 문구 (아래 칸은 직접 수정도 가능)</h2>
-<input id="org" placeholder="완료한 곳 (비우면 문구만)" style="margin-bottom:8px">
-<div class="r"><select id="stp" aria-label="납품 구분"><option value="">납품</option><option value="조기 납품">조기 납품</option><option value="일부 설치">일부 설치</option></select><select id="stt" aria-label="완료 구분"><option>납품 완료</option><option>설치 완료</option><option>회수 완료</option><option>전달 완료</option><option>AS 완료</option></select></div>
+<div class="r"><input id="org" placeholder="완료한 곳 (비우면 문구만)"><select id="deliveryType" aria-label="납품 유형" style="flex:1"><option>납품</option><option>설치</option><option>일부 설치</option><option>회수</option><option>전달</option><option>AS</option></select><select id="completionStatus" aria-label="완료 상태" style="flex:0 0 90px"><option>완료</option></select></div>
 <div class="sg" id="cat"></div>
 <select id="en" style="margin-bottom:8px"></select>
 <div id="etw" hidden style="margin-bottom:8px"><div class="r"><button class="s" id="em">−10분</button><input type="time" id="eta"><button class="s" id="ep">+10분</button></div>
@@ -72,10 +191,10 @@ textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;
 <div id="pw1" hidden style="margin-bottom:8px"><select id="ws" style="margin-bottom:8px"></select><div id="wl"></div></div>
 <div id="pw2" hidden style="margin-bottom:8px"><input id="wt" placeholder="품목 / 기관 (예: KCS)"></div>
 <div id="pc" hidden style="margin-bottom:8px"><select id="cs" style="margin-bottom:8px"></select><div class="r"><input id="cgt" inputmode="decimal" placeholder="톤수 (예: 2.5)" style="flex:0 0 110px"><textarea id="cgo" placeholder="기관 (한 줄에 하나)" style="min-height:64px"></textarea></div></div>
-<input id="nx" list="dl" placeholder="다음 목적지" style="margin-bottom:8px"><datalist id="dl"></datalist>
+<input id="nx" list="dlNext" placeholder="다음 목적지" style="margin-bottom:8px"><datalist id="dl"></datalist><datalist id="dlNext"></datalist>
 <input id="cu" placeholder="직접 입력할 문구 (예: 복귀중 주유하겠습니다.)" style="margin-bottom:8px" hidden>
 <textarea id="out"></textarea>
-<div id="kw2" style="font-size:13px"></div>
+
 <div class="r" style="margin:8px 0 0"><button id="cp">복사</button><button class="s" id="sd">공유</button></div>
 <button class="s" id="rs" style="margin-top:8px;font-size:13px;padding:6px">오늘 보고 기록 초기화 (출발부터 다시)</button></div>
 
@@ -87,37 +206,27 @@ textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;
 <input id="cl" list="dl" placeholder="수요처 / 장소"></div>
 <div class="c"><h2>2. 식사 (금액 = 총액, 괄호 = 인원)</h2><div id="ml"></div></div>
 <div class="c"><h2>3. 숙박 · 주차 · 계근 · 지사지원</h2>
-<div class="r"><input id="ho" inputmode="numeric" placeholder="숙박비 총액 (원)"><select id="hn" style="flex:0 0 90px"></select></div>
+<div class="r"><input id="ho" inputmode="numeric" placeholder="숙박비 총액 (원)"><select id="hn" style="flex:0 0 82px"></select><select id="hday" style="flex:0 0 82px" aria-label="숙박 일수"></select></div>
 <div class="r"><input id="pk" inputmode="numeric" placeholder="주차비 (원)"><input id="pkn" inputmode="numeric" placeholder="대수" style="flex:0 0 80px"></div>
-<div class="r"><input id="wg" inputmode="numeric" placeholder="계근비 (원)"><input id="wgn" inputmode="numeric" placeholder="대수" style="flex:0 0 80px"></div>
+<div class="r"><input id="wg" inputmode="numeric" placeholder="계량비 (원)"><input id="wgn" inputmode="numeric" placeholder="대수" style="flex:0 0 80px"></div>
 <select id="js" style="margin-bottom:8px"></select>
 <input id="et" placeholder="기타 줄 추가 (예: 영업지원 1명)"></div>
 <div class="c"><h2>4. 원가산정 문구 (직접 수정 가능)</h2><textarea id="co" style="min-height:140px"></textarea>
 <div class="r" style="margin:8px 0 0"><button id="ccp">복사</button><button class="s" id="csd">공유</button></div>
 <button class="s" id="crs" style="margin-top:8px;font-size:13px;padding:6px">새로 작성 (입력 비우기)</button></div>
 </div>
-<details class="c" id="logPanel"><summary style="cursor:pointer;color:var(--mu);font-size:14px;font-weight:600">기록 (업무로그)</summary>
+<details class="c" id="logSection"><summary style="cursor:pointer;color:var(--mu);font-size:13px">기록 (업무로그)</summary>
 <div id="lgs" style="font-size:14px;margin-bottom:8px"></div>
 <div id="recManager" style="font-size:13px;margin-bottom:8px"></div>
 <select id="lf" style="margin-bottom:8px"><option value="json">형식: JSON (집계용)</option><option value="csv">형식: CSV (엑셀에서 열기)</option></select>
 <div class="r"><button id="lsv">저장</button><button class="s" id="lsh">공유</button><button class="s" id="lcp">내용 복사</button></div>
 <div id="lgm" style="font-size:13px;color:var(--mu)"></div>
 <div id="pw" style="font-size:12px;color:var(--mu);margin-top:6px"></div>
-<details style="margin-top:8px"><summary style="cursor:pointer;font-size:13px;color:var(--mu)">최근 기록 보기</summary><div id="lgl" style="font-size:12px;white-space:pre-wrap;margin-top:6px"></div></details>
-<button class="s" id="ld" style="margin-top:8px;font-size:13px;padding:6px">내보낸 기록 지우기</button>
-</details>
+<button class="s" id="ld" style="margin-top:8px;font-size:13px;padding:6px">내보낸 기록 지우기</button></details>
 <details class="c"><summary style="cursor:pointer;color:var(--mu);font-size:13px">변경 내역</summary><div style="font-size:13px;color:var(--mu);margin-top:6px">
-<b>v2.4.18</b> 계정 변경 버튼 상시 표시 및 로그인 화면 열기·닫기 복구<br>
-<b>v2.4.17</b> 첫 실행 인증 화면 오류 및 만료 계정 변경창 표시 수정<br>
-<b>v2.4.13</b> 미인증·만료 상태에서도 계정 변경 버튼 상시 표시<br>
-<b>v2.4.12</b> 계정 변경 토글 안정화, 로그인 응답 검증 및 연결 오류 처리 개선<br>
-<b>v2.4.10</b> 계정 변경 표시 안정화, 인원 추가 위치 조정 및 모바일 화면 수정<br>
-<b>v2.4.7</b> 날짜 표시 단일화, 이름·차량·두 번째 이름 순서, 문구 버튼 한 줄 정렬<br>
-<b>v2.4.3</b> 모바일 문구 영역 정리: 납품·완료 구분 드롭다운 분리, 기타 메뉴에 원흥·화물·일영 통합, 원흥 상차 선택일 이후 영업일 3일까지 조회<br>
-<b>v2.4.2</b> 모바일 화면 정리: 파일 갱신 버튼 이동, 계기판 km 기록 삭제 버튼 이동, 업무로그 기본 접힘, 완료 문구에 일부 설치 선택 추가<br>
-<b>v2.4</b> 공통 조회일을 이전/다음 영업일 버튼으로 간편 변경<br>
-<b>v2.3</b> 업무이동·원가산정 공통 조회 기준(오늘/영업일 +N) 추가, 기본 날짜는 오늘로 고정<br>
-<b>v2.2</b> 엑셀 공휴일 시트를 이용한 영업일 계산 기능 추가<br>
+<b>v2.3</b> PHP 컨테이너의 NAS HTTPS(TCP 15001) 접근 허용 및 부팅 시 자동 등록 스크립트 적용(재부팅 후 확인 예정)<br>
+<b>v2.2.1</b> 인증 화면 간소화: 계정변경 제거, 로그인·로그아웃 화면 정리 및 로그인 시 인증 영역 숨김<br>
+<b>v2.2</b> 원가산정 날짜 기본값을 다음 영업일로 자동 설정(주말 및 엑셀 공휴일 시트 반영)<br>
 <b>v2.1</b> GitHub Pages 배포, NAS PIN 인증, 사용자별 JSON 기록 동기화 및 오프라인 대기열 추가<br>
 <b>v2.0</b> NAS 접속 설정 제거, 서버 측 공용 계정 자동 인증 방식으로 변경 준비<br>
 <b>v1.22</b> NAS에서 엑셀 직접 불러오기(주소·계정·폴더 설정, 연결 시험, 최신 파일 자동 선택), 엑셀 불러온 시각 표시, 앱 재시작 후에도 파일 이름 표시<br>
@@ -169,22 +278,40 @@ function holidayKey(v){
   if(m)return `${new Date().getFullYear()}-${String(+m[1]).padStart(2,'0')}-${String(+m[2]).padStart(2,'0')}`;
   return '';
 }
+function previousWorkday(base=new Date()){
+ const d=new Date(base.getFullYear(),base.getMonth(),base.getDate());
+ do{d.setDate(d.getDate()-1)}while(d.getDay()===0||d.getDay()===6||HOLIDAYS.has(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`));
+ return d;
+}
+var queryOffset=0;
+function queryDate(){
+ let d=new Date();d.setHours(0,0,0,0);
+ for(let i=0;i<Math.abs(queryOffset);i++)d=queryOffset>0?nextWorkday(d):previousWorkday(d);
+ return d;
+}
+function sheetForDate(d){
+ const t=String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0');
+ return Object.prototype.hasOwnProperty.call(DB,t)?t:'';
+}
+function updateQueryLabel(){
+ const d=queryDate(),n=queryOffset;
+ $('qdayLabel').textContent=String(d.getMonth()+1)+'.'+String(d.getDate()).padStart(2,'0')+'('+['일','월','화','수','목','금','토'][d.getDay()]+')';
+}
+function applyQueryOffset(n){
+ queryOffset=n;
+ const target=sheetForDate(queryDate());
+ if(target&&$('sh').value!==target){$('sh').value=target;fillNames();if(!$('p2').hidden)syncCost()}
+ updateQueryLabel();
+}
+$('qdayPrev').onclick=()=>applyQueryOffset(queryOffset-1);
+$('qdayNext').onclick=()=>applyQueryOffset(queryOffset+1);
+
 function nextWorkday(base=new Date()){
   const d=new Date(base.getFullYear(),base.getMonth(),base.getDate());
   do{d.setDate(d.getDate()+1)}while(d.getDay()===0||d.getDay()===6||HOLIDAYS.has(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`));
   return d;
 }
-function previousWorkday(base=new Date()){
-  const d=new Date(base.getFullYear(),base.getMonth(),base.getDate());
-  do{d.setDate(d.getDate()-1)}while(d.getDay()===0||d.getDay()===6||HOLIDAYS.has(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`));
-  return d;
-}
-var queryOffset=0;
-function queryDate(){let d=new Date();d.setHours(0,0,0,0);for(let i=0;i<Math.abs(queryOffset);i++)d=queryOffset>0?nextWorkday(d):previousWorkday(d);return d}
-function sheetForDate(d){
-  const t=String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0');
-  return Object.prototype.hasOwnProperty.call(DB,t)?t:'';
-}
+
 function parse(wb){
   const out={};
   const holidaySheet=wb.Sheets['공휴일'];
@@ -226,17 +353,28 @@ function load(db,label,keep){
   DB=db;LS('db2',db);if(!keep)LS('dbT',Date.now());FL=label||'';LS('dbName',FL);fiAge();
   const ns=Object.keys(db);
   $('sh').innerHTML=ns.map(n=>`<option>${n}</option>`).join('');
-  const target=sheetForDate(queryDate());
+  const d=queryDate(),t=String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0');
+  let target=ns.includes(t)?t:'';
+  if(!target){
+    const want=d.getMonth()*100+d.getDate();
+    const future=ns.map(n=>({n,m:n.match(/^(\d{1,2})\.(\d{1,2})$/)})).filter(x=>x.m).map(x=>({n:x.n,key:+x.m[1]*100+(+x.m[2])})).filter(x=>x.key>=want).sort((a,b)=>a.key-b.key);
+    target=future.length?future[0].n:ns[0];
+  }
   $('sh').value=target;
-  fillNames();
+  fillNames();updateQueryLabel();
 }
 const cur=()=>DB[$('sh').value]||{rows:[],roster:[]};
-function names(){const s=new Set(LG('xn')||[]);cur().roster.forEach(x=>s.add(x.name));cur().rows.forEach(r=>r.p.forEach(x=>x&&s.add(x)));return[...s]}
-function fill2(v){$('nm2').innerHTML='<option value="">(2번째 인원 없음)</option>'+names().map(x=>`<option>${x}</option>`).join('')+NEW;$('nm2').value=v||''}
+function names(){const extra=new Set([...(LG('wm_extra_names')||[]),...extraValues()]),s=new Set((LG('xn')||[]).filter(x=>!extra.has(x)));cur().roster.forEach(x=>{if(!extra.has(x.name))s.add(x.name)});cur().rows.forEach(r=>r.p.forEach(x=>x&&!extra.has(x)&&s.add(x)));return[...s]}
+function fill2(v){$('nm2').innerHTML='<option value="">2번째 인원</option>'+names().map(x=>`<option>${x}</option>`).join('')+NEW;$('nm2').value=v||''}
+let currentExtraNames=[];
+function extraValues(){return currentExtraNames}
+function renderExtraPeople(){
+  document.querySelectorAll('.extra-person').forEach(x=>x.remove());
+}
 function fillNames(sel){
   const n=names();$('nm').innerHTML=n.map(x=>`<option>${x}</option>`).join('')+NEW;
   const me=sel||LG('me');if(me&&n.includes(me))$('nm').value=me;
-  onName();
+  renderExtraPeople();onName();
 }
 function fillCar(sel){
   const m=new Map();(LG('xc')||[]).forEach(c=>m.set(pad(c),''));
@@ -246,7 +384,9 @@ function fillCar(sel){
   $('car').innerHTML=[...m].map(([c,o])=>`<option value="${c}">${c}</option>`).join('')+NEW;
   if(sel)$('car').value=sel;
 }
-function guess(t,e){return /회수/.test(t)?'회수 완료':/설치/.test(t)?'설치 완료':/전달/.test(t)?'전달 완료':/^AS/.test(e||'')?'AS 완료':'납품 완료'}
+function guess(t,e){return /회수/.test(t)?'회수 완료':/일부 설치/.test(t)?'일부 설치 완료':/설치/.test(t)?'설치 완료':/전달/.test(t)?'전달 완료':/^AS/.test(e||'')?'AS 완료':'납품 완료'}
+function setDeliveryType(old){const v=String(old||'');$('deliveryType').value=/^일부 설치/.test(v)?'일부 설치':/^설치/.test(v)?'설치':/^회수/.test(v)?'회수':/^전달/.test(v)?'전달':/^AS/.test(v)?'AS':'납품'}
+function legacyStatus(){return `${$('deliveryType').value} ${$('completionStatus').value}`}
 function onName(){
   const name=$('nm').value;LS('me',name);
   const rows=cur().rows.filter(r=>r.p.includes(name));
@@ -274,13 +414,51 @@ function stops(){
     if(ps.length<2)return;const at=ST.indexOf(ps[0]);ST.splice(at,0,mk(ps));ps.forEach(p=>ST.splice(ST.indexOf(p),1))});
   const ord=(LG('ord')||{})[key];
   if(ord)ST.sort((a,b)=>(ord.indexOf(a.raw)<0?999:ord.indexOf(a.raw))-(ord.indexOf(b.raw)<0?999:ord.indexOf(b.raw)));
+  const regionOf=o=>{
+    const i=o.indexOf(' - ');
+    return i>0?o.slice(i+3).trim():o.trim();
+  };
+  const addedDest=new Set();
+  rows.forEach(x=>{
+    if(!x.org)return;
+    const sep=x.org.indexOf(' - ');
+    if(sep<1)return;
+    const orgName=x.org.slice(0,sep).trim();
+    const baseRegion=x.org.slice(sep+3).trim();
+    const sourceIndex=ST.findIndex(s=>s.raw===x.org||s.raw.split('+').includes(x.org));
+    if(sourceIndex<0)return;
+    const head=(x.note||'').split('/')[0];
+    const regions=[...new Set(head.split(',').map(v=>v.trim().replace(/\d+$/,'').trim()).filter(v=>/^[가-힣]{2,4}$/.test(v)))];
+    let insertAt=sourceIndex+1;
+    while(insertAt<ST.length&&regionOf(ST[insertAt].org)===baseRegion)insertAt++;
+    regions.forEach(region=>{
+      if(region===baseRegion||addedDest.has(region))return;
+      if(ST.some(s=>regionOf(s.org)===region)){
+        if(regionOf(ST[insertAt-1]?.org||'')===region)return;
+        return;
+      }
+      ST.splice(insertAt,0,{
+        raw:'K:'+x.org+':'+region,
+        org:orgName+' - '+region,
+        n:['엑셀 비고 추가 목적지'],
+        e:x.eno||'',
+        st:''
+      });
+      addedDest.add(region);
+      insertAt++;
+    });
+  });
+  const nextOpts=new Set(ST.map(s=>s.org));
+  $('dlNext').innerHTML=[...nextOpts].map(x=>`<option value="${x}">`).join('');
   idx=0;ARR=false;list();pick();
 }
 const loc=o=>{const i=o.indexOf(' - ');return i>0?o.slice(i+3):''};
 function joinOrgs(l){
-  const p=l.map(o=>{const i=o.indexOf(' - ');return i>0?[o.slice(0,i),o.slice(i+3)]:[o,'']}),out=[];let i=0;
+  const p=l.map(o=>{const i=o.indexOf(' - ');return i>0?[o.slice(0,i),o.slice(i+3)]:[o,'']}),out=[];let i=0,prev='';
   while(i<p.length){let j=i;while(p[i][1]&&j+1<p.length&&p[j+1][1]===p[i][1])j++;
-    const nm=p.slice(i,j+1).map(x=>x[0]).join(', ');out.push(p[i][1]?nm+' - '+p[i][1]:nm);i=j+1}
+    const nm=p.slice(i,j+1).map(x=>x[0]).join(', ');
+    out.push(p[i][1]?(p[i][0]===prev?p[i][1]:nm+' - '+p[i][1]):nm);
+    prev=p[j][0];i=j+1}
   return out.join(', ');
 }
 const curKey=()=>$('sh').value+'|'+$('nm').value+($('sc').value?'|'+$('sc').value:'');
@@ -301,8 +479,8 @@ function list(){
 }
 const CATS=[['go','이동·출발',['이동','출발하겠습니다.','대기하겠습니다.']],
  ['back','복귀',['복귀하겠습니다.','복귀했습니다.','복귀예정','복귀중 현장 퇴근하겠습니다.','복귀중 식사후 현장 퇴근하겠습니다.','숙소 이동하여 업무 마무리하겠습니다.']],
- ['etc','기타',['원흥상차','원흥전달','원흥하차','화물하차','일영']],['cu','직접',[]]];
-const LAB={'이동':'이동하겠습니다','복귀예정':'복귀예정시간 알림 (시각 선택)','원흥상차':'원흥 상차 완료 (목록)','원흥전달':'원흥 전달 완료','원흥하차':'원흥 하차 완료','화물하차':'화물 하차 완료 (월별 화물건)','일영':'일영','직접':'✎ 직접 입력'};
+ ['wm','원흥',['원흥상차','원흥전달','원흥하차']],['cg','화물',['화물하차']],['cu','직접',[]]];
+const LAB={'이동':'이동하겠습니다','복귀예정':'복귀예정시간 알림 (시각 선택)','원흥상차':'원흥 상차 완료 (목록)','원흥전달':'원흥 전달 완료','원흥하차':'원흥 하차 완료','화물하차':'화물 하차 완료 (월별 화물건)','직접':'✎ 직접 입력'};
 const STAND=['복귀했습니다.','복귀중 현장 퇴근하겠습니다.','복귀중 식사후 현장 퇴근하겠습니다.','복귀예정','원흥상차','원흥전달','원흥하차','화물하차'];
 var CAT='go',wsT=false,CG=[];
 const catOf=v=>{for(const[k,,l]of CATS)if(l.includes(v))return k;return 'cu'};
@@ -316,7 +494,7 @@ function enOpts(sel){
 }
 function prep(){const e=$('en').value;if(e==='원흥상차')buildWm();else if(e==='화물하차')buildCg()}
 const vv=k=>{const[m,d]=k.split('.').map(Number);return m*100+d};
-function nextSheet(){const n=queryDate(),t=(n.getMonth()+1)*100+n.getDate(),c=Object.keys(DB).filter(k=>vv(k)>t).sort((a,b)=>vv(a)-vv(b));return c[0]||$('sh').value}
+function nextSheet(){const n=new Date(),t=(n.getMonth()+1)*100+n.getDate(),c=Object.keys(DB).filter(k=>vv(k)>t).sort((a,b)=>vv(a)-vv(b));return c[0]||$('sh').value}
 function wmItems(sheet){
   const out=[];((DB[sheet]||{rows:[]}).rows).filter(r=>r.org&&/위메이드/.test(r.org)).forEach(r=>{
     const l=out[out.length-1],g=l&&l.raw===r.org?l:(out.push({raw:r.org,it:[],st:0}),out[out.length-1]);
@@ -327,29 +505,12 @@ function wmItems(sheet){
   return out.map(g=>{const org=g.raw.replace(/\s*-\s*위메이드\s*$/,'').replace(/^\(재\)\s*/,'');
     if(g.st)g.it.push('멀티스탠드 '+g.st+'EA');return g.it.length?`${org} - ${g.it.join(' / ')}`:org});
 }
-function wmWorkdaySheets(startKey){
-  const [m,d]=startKey.split('.').map(Number),year=new Date().getFullYear();
-  const base=new Date(year,m-1,d);base.setHours(0,0,0,0);
-  const out=[startKey];let cur=new Date(base),count=0,guard=0;
-  while(count<3&&guard++<12){cur.setDate(cur.getDate()+1);
-    const key=`${String(cur.getMonth()+1).padStart(2,'0')}.${String(cur.getDate()).padStart(2,'0')}`;
-    const holiday=`${cur.getFullYear()}-${String(cur.getMonth()+1).padStart(2,'0')}-${String(cur.getDate()).padStart(2,'0')}`;
-    if(cur.getDay()===0||cur.getDay()===6||HOLIDAYS.has(holiday))continue;
-    count++;if(Object.prototype.hasOwnProperty.call(DB,key))out.push(key);
-  }
-  return out;
-}
 function buildWm(){
   const ks=Object.keys(DB);
   if($('ws').options.length!==ks.length)$('ws').innerHTML=ks.map(k=>`<option>${k}</option>`).join('');
   if(!wsT&&ks.length)$('ws').value=nextSheet();
-  const days=wmWorkdaySheets($('ws').value),blocks=[];
-  days.forEach(day=>{
-    const L=wmItems(day);
-    blocks.push(`<div style="font-weight:600;color:var(--mu);margin:8px 0 4px">${day}${day===$('ws').value?' · 선택일':' · 이후 영업일'}</div>`+
-      (L.length?L.map(t=>`<label class="st" style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" checked data-date="${day}" data-t="${t.replace(/"/g,'&quot;')}" style="width:auto;margin-top:4px">${t}</label>`).join(''):'<small style="display:block;color:var(--mu);padding:4px 0">등록된 위메이드 상차 없음</small>'));
-  });
-  $('wl').innerHTML=blocks.join('')||'<small>조회할 날짜 자료가 없습니다.</small>';
+  const L=wmItems($('ws').value);
+  $('wl').innerHTML=L.length?L.map(t=>`<label class="st" style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" checked data-t="${t.replace(/"/g,'&quot;')}" style="width:auto;margin-top:4px">${t}</label>`).join(''):'<small>이 날짜 시트에 위메이드 건이 없습니다. (엑셀을 다시 불러왔는지 확인하세요)</small>';
   $('wl').querySelectorAll('input').forEach(i=>i.onchange=compose);
 }
 function cgGroups(sheet){const out=[];((DB[sheet]||{rows:[]}).rows).forEach(r=>{if(!r.cg)return;
@@ -375,7 +536,7 @@ function autoEn(){
   return ST[idx+1]?'이동':'복귀하겠습니다.';
 }
 function done(en0){
-  const r=LG('rep')||{},k=repKey();r[k]=(r[k]||0)+1;LS('rep',r);enManual=false;
+  const r=LG('rep')||{},k=repKey();r[k]=(r[k]||0)+1;LS('rep',r);enManual=false;currentExtraNames=[];
   if(en0==='이동'&&ST[idx+1]){idx++;ARR=false;$('km').value='';list();pick()}
   else{enOpts(autoEn());compose()}
 }
@@ -384,18 +545,18 @@ function pick(){
   enManual=false;
   const s=ST[idx];
   if(!s){$('org').value='';$('nx').value='';enOpts(autoEn())}
-  else{$('org').value=s.org;$('stt').value=s.st;$('nx').value=ST[idx+1]?ST[idx+1].org:'';enOpts(autoEn())}
+  else{$('org').value=s.org;setDeliveryType(s.st);$('completionStatus').value='완료';$('nx').value=ST[idx+1]?ST[idx+1].org:'';enOpts(autoEn())}
   compose();
 }
 const kmh=()=>LG('kmh')||{};
 function chk(){
   const v=$('km').value.trim(),c=$('car').value,p=kmh()[c];let m='',bad=false;
-  if(p){m=`이전 ${p.km}km (${p.d})`;
+  if(p){m=`이전 ${Number(p.km).toLocaleString('en-US')}km (${p.d})`;
     if(/^\d+$/.test(v)){const d=+v-p.km;
-      if(d<=0){m=`⚠ 이전 보고 ${p.km}km (${p.d})보다 ${d===0?'같습니다':'작습니다'}. 계기판을 다시 확인하세요.`;bad=true}
+      if(d<=0){m=`⚠ 이전 보고 ${Number(p.km).toLocaleString('en-US')}km (${p.d})보다 ${d===0?'같습니다':'작습니다'}. 계기판을 다시 확인하세요.`;bad=true}
       else if(String(p.km).length!==v.length){m=`⚠ 자릿수가 이전 ${p.km}km와 다릅니다. 인식 오류인지 확인하세요.`;bad=true}
-      else{m=`이전 ${p.km}km (${p.d}) 대비 +${d}km`;if(d>1000){m+=' ⚠ 증가폭이 큽니다';bad=true}}}}
-  [$('kw'),$('kw2')].forEach(e=>{e.textContent=m;e.style.color=bad?'#d93025':'var(--mu)'});
+      else{m=`이전 ${Number(p.km).toLocaleString('en-US')}km (${p.d}) 대비 +${d.toLocaleString('en-US')}km`;if(d>1000){m+=' ⚠ 증가폭이 큽니다';bad=true}}}}
+  $('kw').textContent=m;$('kw').style.color=bad?'#d93025':'var(--mu)';
   $('kc').hidden=!p;
 }
 function saveKm(){const v=$('km').value.trim(),c=$('car').value;if(!/^\d+$/.test(v)||!c||c==='__new')return;
@@ -404,36 +565,54 @@ function saveKm(){const v=$('km').value.trim(),c=$('car').value;if(!/^\d+$/.test
 $('kc').onclick=()=>{const h=kmh();delete h[$('car').value];LS('kmh',h);chk()};
 function compose(){
   chk();
-  const tail=`-${[$('nm').value,$('nm2').value].filter(x=>x&&x!=='__new').join(', ')}(${$('car').value==='__new'?'':$('car').value}-${$('km').value.trim()})`,o=$('org').value.trim(),prefix=$('stp').value,nx=$('nx').value.trim(),en=$('en').value;
+  const tail=`-${[$('nm').value,$('nm2').value,...extraValues()].filter(x=>x&&x!=='__new').join(', ')}(${$('car').value==='__new'?'':$('car').value}-${/^\\d+$/.test($('km').value.trim())?Number($('km').value.trim()).toLocaleString('en-US'):$('km').value.trim()})`,o=$('org').value.trim(),nx=$('nx').value.trim(),en=$('en').value;
   $('cu').hidden=en!=='직접';$('etw').hidden=en!=='복귀예정';
   $('pw1').hidden=en!=='원흥상차';$('pw2').hidden=!(en==='원흥전달'||en==='원흥하차');$('pc').hidden=en!=='화물하차';
   if(en==='복귀예정'&&!$('eta').value)$('eta').value=defEta();
   if(ARR){$('out').value=`복귀했습니다.\n${tail}`;return}
-  if(en==='원흥상차'){$('out').value=['원흥 상차 완료.',...[...document.querySelectorAll('#wl input:checked')].map(i=>`${i.dataset.date} ${i.dataset.t}`)].join('\n');return}
+  if(en==='원흥상차'){$('out').value=['원흥 상차 완료.',...[...document.querySelectorAll('#wl input:checked')].map(i=>i.dataset.t)].join('\n');return}
   if(en==='원흥전달'||en==='원흥하차'){const x=$('wt').value.trim();$('out').value=`${x?x+' ':''}원흥 ${en==='원흥전달'?'전달':'하차'} 완료.`;return}
   if(en==='화물하차'){const o=$('cgo').value.split('\n').map(s=>s.trim()).filter(Boolean),t=$('cgt').value.trim(),e2=`${t?t+'톤 ':''}화물 하차 완료.`;$('out').value=o.length>1?o.join('\n')+'\n'+e2:(o[0]?o[0]+' ':'')+e2;return}
-  if(en==='일영'){$('out').value=`일영 이동하겠습니다.\n${tail}`;return}
   if(en==='복귀예정'){const[h,m]=$('eta').value.split(':');$('out').value=`${$('car').value}${$('nv').checked?' 네비상':''}\n복귀예정시간 ${+h}시${m}분입니다.`;return}
   if(['복귀했습니다.','복귀중 현장 퇴근하겠습니다.','복귀중 식사후 현장 퇴근하겠습니다.'].includes(en)){$('out').value=`${en}\n${tail}`;return}
   if(en==='출발하겠습니다.'||en==='대기하겠습니다.'){$('out').value=`${o?o+' ':''}${en}\n${tail}`;return}
   const end=en==='이동'?`${nx||'(다음 목적지)'} 이동하겠습니다.`:en==='직접'?$('cu').value.trim():en;
-  $('out').value=`${o?o+' '+(prefix?prefix+' ':'')+$('stt').value+'. ':''}${end}\n${tail}`;
+  $('out').value=`${o?o+' '+legacyStatus()+'. ':''}${end}\n${tail}`;
 }
+$('pickFile').onclick=()=>$('f').click();
 $('f').onchange=async e=>{const f=e.target.files[0];if(!f)return;
   try{load(parse(XLSX.read(await f.arrayBuffer(),{type:'array'})),f.name)}catch(x){$('fi').textContent='파일을 읽지 못했습니다: '+x.message}};
 $('sh').onchange=()=>{dT=false;fillNames();if(!$('p2').hidden)syncCost()};
 $('sc').onchange=()=>stops();
-var XK='';
-function ask(k){XK=k;if(k==='nm2')$('nm2').hidden=true;$('xr').hidden=false;$('xi').value='';$('xi').placeholder=k==='car'?'차량번호 추가':k==='nm2'?'두 번째 인원 추가':'이름 추가';$('xi').focus()}
-$('nm').onchange=()=>{if($('nm').value==='__new')return ask('nm');$('xr').hidden=true;$('nm2').hidden=false;onName()};
-$('nm2').onchange=()=>{if($('nm2').value==='__new')return ask('nm2');$('xr').hidden=true;$('nm2').hidden=false;compose()};
-$('car').onchange=()=>{if($('car').value==='__new')return ask('car');$('xr').hidden=true;
+var XK='extra';
+function ask(k){XK=k;$('xi').value='';$('xi').placeholder=k==='car'?'추가할 차량번호':'추가할 이름';$('xi').focus()}
+$('nm').onchange=()=>{if($('nm').value==='__new')return ask('nm');onName()};
+$('nm2').onchange=()=>{if($('nm2').value==='__new')return ask('nm2');compose();if(!$('p2').hidden)syncCost()};
+$('car').onchange=()=>{if($('car').value==='__new')return ask('car');
   const c=LG('cars')||{},n=$('nm').value;if(n){c[n]=$('car').value;LS('cars',c)}compose()};
-$('xb').onclick=()=>{let v=$('xi').value.trim();if(!v)return;
-  if(XK==='car'){v=pad(v);const x=LG('xc')||[];if(!x.includes(v)){x.push(v);LS('xc',x)}fillCar(v);const c=LG('cars')||{};c[$('nm').value]=v;LS('cars',c)}
-  else{const x=LG('xn')||[];if(!x.includes(v)){x.push(v);LS('xn',x)}if(XK==='nm')fillNames(v);else fill2(v)}
-  $('xr').hidden=true;$('nm2').hidden=false;compose()};
-['org','stp','stt','nx','km','en','cu','eta','nv'].forEach(i=>$(i).oninput=()=>{if(i==='en'){enManual=true;prep()}if(i==='km'){LS('km',$('km').value);if(!enManual)enOpts(autoEn())}compose()});
+$('xb').onclick=()=>{
+  let v=$('xi').value.trim();if(!v)return;
+  if(XK==='car'){
+    v=pad(v);const x=LG('xc')||[];if(!x.includes(v)){x.push(v);LS('xc',x)}
+    fillCar(v);const c=LG('cars')||{};c[$('nm').value]=v;LS('cars',c);
+  }else{
+    if(XK==='nm'||XK==='nm2'){
+      const x=LG('xn')||[];if(!x.includes(v)){x.push(v);LS('xn',x)}
+    }
+    if(XK==='nm'){fillNames(v)}
+    else if(XK==='nm2'){fill2(v)}
+    else{
+      const a=extraValues();
+      if(XK==='extra')a.push(v);
+      else a[Number(XK.split(':')[1])]=v;
+      currentExtraNames=a;XK='extra';
+    }
+  }
+  XK='extra';
+  $('xi').value='';$('xi').placeholder='추가할 이름';
+  compose();if(!$('p2').hidden)syncCost();
+};
+['org','deliveryType','completionStatus','nx','km','en','cu','eta','nv'].forEach(i=>$(i).oninput=()=>{if(i==='en'){enManual=true;prep()}if(i==='km'){LS('km',$('km').value);if(!enManual)enOpts(autoEn())}compose()});
 $('cp').onclick=async()=>{saveKm();const en0=$('en').value,t=$('out').value,p=$('cu').value.trim();
   if($('en').value==='직접'&&p){const a=LG('ph')||[];if(!a.includes(p)){a.push(p);LS('ph',a)}enOpts(p);$('cu').value='';compose();$('out').value=t}
   try{await navigator.clipboard.writeText(t)}catch(e){$('out').select();document.execCommand('copy')}
@@ -484,19 +663,20 @@ const dg=v=>+String(v).replace(/\D/g,'')||0;
 const fm=n=>(+String(n).replace(/\D/g,'')||0).toLocaleString('en-US');
 const ML=[['a','아침'],['d','저녁'],['n','야식']];
 const PN=[...Array(10)].map((_,i)=>`<option value="${i+1}">${i+1}명</option>`).join('');
-const dp=()=>$('nm2').value?2:1;
+const dp=()=>[$('nm').value,$('nm2').value,...extraValues()].filter(Boolean).length||1;
 const newB=loc=>{const n=dp(),m={};ML.forEach(([k])=>m[k]={s:'',x:'',n});
-  return{loc:loc||'',m,ho:'',hn:n,pk:'',pkn:'',wg:'',wgn:'',js:'0',et:'',yk:true,dirty:false}};
+  return{loc:loc||'',m,ho:'',hn:n,hday:1,pk:'',pkn:'',wg:'',wgn:'',js:'0',et:'',yk:true,dirty:false}};
 var B=[newB('')],bi=0,dT=false;
 $('hn').innerHTML=PN;
+$('hday').innerHTML=[1,2,3,4].map(i=>`<option value="${i}">${i}박</option>`).join('');
 $('js').innerHTML='<option value="0">지사지원 없음</option>'+[1,2,3].map(i=>`<option value="${i}">지사지원 ${i}명</option>`).join('');
 ML.forEach(([k,l])=>$('ml').insertAdjacentHTML('beforeend',`<div class="mr"><b>${l}</b><input id="x_${k}" inputmode="numeric" placeholder="총액 (원)"><select id="n_${k}" style="flex:0 0 76px">${PN}</select><button id="z_${k}">없음</button></div>`));
 $('x_d').closest('.mr').insertAdjacentHTML('afterend','<label style="display:block;font-size:14px;margin:-2px 0 10px 40px"><input type="checkbox" id="yk" checked style="width:auto;margin-right:6px">저녁에 야식 포함 (한 줄로 표시)</label>');
 const F=['pk','pkn','wg','wgn','js','et'];
 function bSave(){const b=B[bi];b.loc=$('cl').value;ML.forEach(([k])=>b.m[k]={s:$('z_'+k).classList.contains('on')?'0':'',x:$('x_'+k).value,n:+$('n_'+k).value});
-  b.ho=$('ho').value;b.hn=+$('hn').value;F.forEach(i=>b[i]=$(i).value);b.yk=$('yk').checked}
+  b.ho=$('ho').value;b.hn=+$('hn').value;b.hday=+$('hday').value||1;F.forEach(i=>b[i]=$(i).value);b.yk=$('yk').checked}
 function bLoad(){const b=B[bi];$('cl').value=b.loc;ML.forEach(([k])=>{const m=b.m[k];$('z_'+k).classList.toggle('on',m.s==='0');$('x_'+k).disabled=m.s==='0';$('x_'+k).value=m.x;$('n_'+k).value=m.n});
-  $('ho').value=b.ho;$('hn').value=b.hn;F.forEach(i=>$(i).value=b[i]);$('yk').checked=b.yk}
+  $('ho').value=b.ho;$('hn').value=b.hn;$('hday').value=b.hday||1;F.forEach(i=>$(i).value=b[i]);$('yk').checked=b.yk}
 function bt(){
   $('bt').innerHTML=B.map((_,i)=>`<button data-i="${i}" class="${i===bi?'on':''}">수요처 ${i+1}</button>`).join('')+(B.length<4?'<button data-a="add">＋ 추가</button>':'')+(B.length>1?'<button data-a="del">삭제</button>':'');
   $('bt').querySelectorAll('button').forEach(x=>x.onclick=()=>{bSave();const a=x.dataset.a;
@@ -512,8 +692,8 @@ function comp(){
     const M=b.m,offN=b.yk&&M.d.s!=='0'&&dg(M.d.x)>0;
     const line=(l,m,sf)=>m.s==='0'?`${l} 없음`:dg(m.x)?`${l}${sf||''} ${fm(m.x)}원 (${m.n}명)`:'';
     [line('아침',M.a),line('저녁',M.d,offN?' (야식 포함)':''),offN?'':line('야식',M.n)].forEach(x=>x&&t.push(x));
-    if(b.ho.trim())t.push(`숙박비 ${fm(b.ho)}원 (${b.hn}명)`);
-    [['pk','pkn','주차비'],['wg','wgn','계근비']].forEach(([a,c,n])=>{if(b[a].trim())t.push(`${n} ${fm(b[a])}원${b[c].trim()?` (${b[c].trim()}대)`:''}`)});
+    if(b.ho.trim())t.push(`숙박비 ${fm(b.ho)}원 (${b.hn}명, ${b.hday||1}박)`);
+    [['pk','pkn','주차비'],['wg','wgn','계량비']].forEach(([a,c,n])=>{if(b[a].trim())t.push(`${n} ${fm(b[a])}원${b[c].trim()?` (${b[c].trim()}대)`:''}`)});
     if(+b.js)t.push(`지사지원 (${b.js}명)`);
     if(b.et.trim())t.push(b.et.trim());
     if(t.length)out.push(t.join('\n'))});
@@ -524,19 +704,9 @@ function syncCost(){
   B.forEach((b,i)=>{if(b.dirty)return;if(i===0)b.loc=ST[idx]?ST[idx].org:'';const n=dp();ML.forEach(([k])=>b.m[k].n=n);b.hn=n});
   bLoad();bt();comp();
 }
-function applyQueryOffset(n){
-  queryOffset=n;dT=false;
-  const d=queryDate(),target=sheetForDate(d);
-  if($('sh').value!==target){$('sh').value=target;fillNames()}
-  $('qdayLabel').textContent=String(d.getFullYear())+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0')+(n===0?' (오늘)':' (영업일 '+(n>0?'+':'')+n+')');
-  wsT=false;if(['원흥상차','화물하차'].includes($('en').value))prep();
-  syncCost();
-}
-$('qdayPrev').onclick=()=>applyQueryOffset(queryOffset-1);
-$('qdayNext').onclick=()=>applyQueryOffset(queryOffset+1);
 function tab(n){$('p1').hidden=n!==1;$('p2').hidden=n!==2;$('t1').classList.toggle('on',n===1);$('t2').classList.toggle('on',n===2);LS('tab',n);if(n===2)syncCost()}
 $('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);
-['cd','cl','ho','hn','yk',...F,...ML.flatMap(([k])=>['n_'+k,'x_'+k])].forEach(i=>$(i).oninput=$(i).onchange=()=>{
+['cd','cl','ho','hn','hday','yk',...F,...ML.flatMap(([k])=>['n_'+k,'x_'+k])].forEach(i=>$(i).oninput=$(i).onchange=()=>{
   if(i==='cd')dT=true;else B[bi].dirty=true;comp()});
 ML.forEach(([k])=>$('z_'+k).onclick=()=>{const z=$('z_'+k);z.classList.toggle('on');$('x_'+k).disabled=z.classList.contains('on');B[bi].dirty=true;comp()});
 $('ccp').onclick=async()=>{try{await navigator.clipboard.writeText($('co').value)}catch(e){$('co').select();document.execCommand('copy')}
@@ -553,14 +723,13 @@ function addLog(e){
   L.push(e);LS('log',L);queueRecord('upsert',e);lgUI();syncRecords();
 }
 function logMove(text,en0){const k=$('km').value.trim(),sa=STAND.includes(en0);
-  addLog({t:'move',sheet:$('sh').value,name:$('nm').value,name2:$('nm2').value,car:$('car').value,km:/^\d+$/.test(k)?+k:null,org:sa?null:$('org').value.trim(),st:sa?null:$('stt').value,stp:sa?null:$('stp').value,en:en0,nx:sa?null:$('nx').value.trim(),text})}
+  addLog({t:'move',sheet:$('sh').value,name:$('nm').value,name2:$('nm2').value,extraNames:extraValues(),car:$('car').value,km:/^\d+$/.test(k)?+k:null,org:sa?null:$('org').value.trim(),st:sa?null:legacyStatus(),en:en0,nx:sa?null:$('nx').value.trim(),text})}
 function logCost(text){
-  addLog({t:'cost',sheet:$('sh').value,date:$('cd').value.trim(),name:$('nm').value,name2:$('nm2').value,car:$('car').value,text,blocks:JSON.parse(JSON.stringify(B)).map(b=>{delete b.dirty;return b})})}
+  addLog({t:'cost',sheet:$('sh').value,date:$('cd').value.trim(),name:$('nm').value,name2:$('nm2').value,extraNames:extraValues(),car:$('car').value,text,blocks:JSON.parse(JSON.stringify(B)).map(b=>{delete b.dirty;return b})})}
 function lgUI(){
   const all=LG('log')||[];let changed=false;all.forEach(e=>{if(!e.uid){e.uid=makeUid();changed=true}});if(changed)LS('log',all);
   const a=getAuth(),L=a?all.filter(e=>e.name===a.name&&String(e.car||'')===String(a.car)):all,ym=stamp().slice(0,7);
   $('lgs').textContent=`이번 달 ${L.filter(e=>e.ts.startsWith(ym)).length}건 · 미내보냄 ${L.filter(e=>!e.x).length}건`;
-  $('lgl').textContent=L.slice(-15).reverse().map(e=>`${e.ts.slice(5,16)} ${e.t==='move'?'이동':'원가'} ${e.text.replace(/\n/g,' / ')}`).join('\n')||'기록 없음';
   renderRecordManager();
 }
 function buildLog(fmt){
@@ -568,10 +737,10 @@ function buildLog(fmt){
   if(!L.length)return null;
   let body,type,ext;
   if(fmt==='csv'){
-    const cols=['ts','t','sheet','date','name','name2','car','km','org','stp','st','en','nx','text'],q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+    const cols=['ts','t','sheet','date','name','name2','extraNames','car','km','org','st','en','nx','text'],q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
     body='\ufeff'+[cols.join(',')].concat(L.map(e=>cols.map(c=>q(e[c])).join(','))).join('\r\n');type='text/csv';ext='csv';
   }else{
-    body=JSON.stringify({app:'업무이동 문구',version:'2.4.18',schema:1,name:me,month:ym,exported:stamp(),entries:L},null,1);type='application/json';ext='json';
+    body=JSON.stringify({app:'업무이동 문구',version:'2.2.2',schema:1,name:me,month:ym,exported:stamp(),entries:L},null,1);type='application/json';ext='json';
   }
   return{ym,body,type,fn:`업무로그_${me}_${ym}.${ext}`};
 }
@@ -605,26 +774,52 @@ lgUI();
 // ===== 서버 자료 불러오기 (v2.0: 접속정보는 서버에서 관리) =====
 var FL='',OLDW='';
 function fiAge(){
-  if(!FL){$('fi').textContent=OLDW.trim();return}
+  if(!FL){$('fi').textContent='';return}
   const t=LG('dbT')||0,m=t?Math.max(0,Math.round((Date.now()-t)/60000)):-1;
-  const a=m<0?'':` · 불러온 지 ${m<60?m+'분':Math.floor(m/60)+'시간'} 전${m>=720?' ⚠ 오래됨, 다시 갱신하세요':''}`;
-  $('fi').textContent='불러온 파일: '+FL+a+OLDW;
+  const short=FL.replace(/^월별\s*납품\s*차량[_\s-]*/,'').replace(/\.(xlsx|xlsm)$/i,'').replace(/^(\d{2,4}년\s*\d{1,2}월)$/,'$1 납품 차량');
+  $('fi').textContent=short+(m>=720?' · ⚠ 오래된 파일':'');
 }
 setInterval(fiAge,60000);document.addEventListener('visibilitychange',fiAge);
 const nasShow=t=>{$('nst').textContent=t};
 // GitHub Pages frontend calls the NAS API cross-origin. No NAS credentials or PIN are stored here.
-function authMessage(t){$('authStatus').textContent=t}
-async function apiJson(action,data={},authOverride=getAuth()){
-  const a=authOverride,headers={'Content-Type':'application/json'};if(a&&a.token)headers.Authorization='Bearer '+a.token;
+let authMessageText='';
+function authMessage(t){authMessageText=t;$('authCompactStatus').textContent=t}
+async function apiJson(action,data={}){
+  const a=getAuth(),headers={'Content-Type':'application/json'};if(a&&a.token)headers.Authorization='Bearer '+a.token;
   const r=await fetch(API_URL,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',headers,body:JSON.stringify({action,...data})});
   let j={};try{j=await r.json()}catch(e){}
   if(!r.ok||!j.success)throw new Error(j.message||('서버 오류 (HTTP '+r.status+')'));return j;
 }
-let authExpanded=!authHasAccount(getAuth());
-function authHasAccount(a){return !!(a&&a.name&&a.car)}
-function authIsValid(a){return !!(authHasAccount(a)&&a.token&&a.expires_at&&Number.isFinite(Date.parse(a.expires_at))&&Date.parse(a.expires_at)>Date.now())}
-function renderAuthUI(){const a=getAuth(),hasAccount=authHasAccount(a),valid=authIsValid(a),compact=$('authCompact'),fields=$('authFields'),btn=$('authChange');compact.hidden=false;fields.hidden=!authExpanded;fields.setAttribute('aria-hidden',String(fields.hidden));btn.textContent=authExpanded?'닫기':'계정 변경';btn.setAttribute('aria-expanded',String(authExpanded));$('authCompactStatus').textContent=valid?`로그인 확인됨 · ${a.name} · ${a.car}`:(hasAccount?`${a.name} · ${a.car} / 다시 로그인 필요`:'로그인 필요 · 계정 정보를 입력하세요.');}
-function setAuth(a){LS('wm_auth',a);authExpanded=false;$('authName').value=a.name;$('authCar').value=a.car;$('authPin').value='';renderAuthUI();authMessage(`인증됨: ${a.name} · ${a.car} / 서버 기록 동기화 대기`)}
+function authIsValid(a){return !!(a&&a.name&&a.car&&a.token&&a.expires_at&&Number.isFinite(Date.parse(a.expires_at))&&Date.parse(a.expires_at)>Date.now())}
+let authStatusRequest=0;
+async function checkAuthStatus(){
+  const seq=++authStatusRequest;
+  const name=$('authName').value.trim(),car=$('authCar').value.trim();
+  $('authEnrollRow').hidden=true;
+  if(!name||!car||authIsValid(getAuth())||!navigator.onLine)return;
+  try{
+    const r=await fetch(API_URL,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'auth_status',name,car})});
+    const j=await r.json();
+    if(seq!==authStatusRequest||name!==$('authName').value.trim()||car!==$('authCar').value.trim())return;
+    $('authEnrollRow').hidden=!(r.ok&&j.success&&j.eligible&&!j.registered);
+  }catch(e){
+    if(seq===authStatusRequest)$('authEnrollRow').hidden=true;
+  }
+}
+function updateAuthPanel(){
+  const a=getAuth(),valid=authIsValid(a);
+  $('authPanel').hidden=valid;
+  $('authFields').hidden=valid;
+  $('authLogout').hidden=!valid;
+  $('authEnrollRow').hidden=valid||$('authEnrollRow').hidden;
+  if(!authMessageText)$('authCompactStatus').textContent=valid?`로그인 확인됨 · ${a.name} · ${a.car}`:((a&&a.name&&a.car)?`${a.name} · ${a.car} / 다시 로그인 필요`:'로그인 필요');
+}
+function setAuth(a){LS('wm_auth',a);$('authName').value=a.name;$('authCar').value=a.car;$('authPin').value='';$('authEnrollRow').hidden=true;authMessage(`로그인 확인됨 · ${a.name} · ${a.car} · 서버 동기화 대기`);updateAuthPanel()}
+$('authName').addEventListener('change',checkAuthStatus);
+$('authCar').addEventListener('change',checkAuthStatus);
+$('authName').addEventListener('blur',checkAuthStatus);
+$('authCar').addEventListener('blur',checkAuthStatus);
+updateAuthPanel();
 function applyIdentity(){const a=getAuth();if(!a)return;const name=a.name,car=a.car;
   if(!$('nm').querySelector(`option[value="${CSS.escape(name)}"]`))$('nm').add(new Option(name,name));$('nm').value=name;onName();
   if(!$('car').querySelector(`option[value="${CSS.escape(car)}"]`))$('car').add(new Option(car,car));$('car').value=car;
@@ -632,71 +827,28 @@ function applyIdentity(){const a=getAuth();if(!a)return;const name=a.name,car=a.
 async function doAuth(action){
   const name=$('authName').value.trim(),car=$('authCar').value.trim(),pin=$('authPin').value.trim(),invite_code=$('authInvite').value.trim();
   if(!name||!car||!/^\d{6}$/.test(pin)){authMessage('이름, 차량번호, 6자리 PIN을 입력하세요.');return}
-  if(!navigator.onLine){authMessage('인터넷 연결이 없어 새 계정을 인증할 수 없습니다. 기존 계정은 유지됩니다.');return}
   $('authLogin').disabled=$('authEnroll').disabled=true;
-  try{
-    const response=await fetch(API_URL,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,name,car,pin,invite_code})});
-    const raw=await response.text();let v;
-    try{v=JSON.parse(raw)}catch(_){throw new Error('서버 응답이 JSON 형식이 아닙니다 (HTTP '+response.status+').')}
-    if(!response.ok||!v.success)throw new Error(v.message||('인증에 실패했습니다 (HTTP '+response.status+').'));
-    if(!authIsValid(v.auth))throw new Error('인증 응답에 유효한 계정 정보가 없습니다. 기존 계정은 유지됩니다.');
-    setAuth(v.auth);$('authInvite').value='';applyIdentity();
-    authMessage(`인증 완료: ${v.auth.name} · ${v.auth.car}. 업무자료와 기록은 연결 상태에 따라 동기화됩니다.`);
-    void nasLoad(true);void syncRecords();
-  }catch(e){
-    const current=getAuth(),reason=e&&e.message?e.message:String(e);
-    authMessage(authIsValid(current)?`새 계정 인증 실패: ${reason} 기존 계정 ${current.name} · ${current.car}은 유지됩니다.`:'인증/연결 실패: '+reason+' · 오프라인 작업은 계속할 수 있습니다.');
-  }finally{$('authLogin').disabled=$('authEnroll').disabled=false}
+  try{const j=await fetch(API_URL,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,name,car,pin,invite_code})});const v=await j.json();if(!j.ok||!v.success)throw new Error(v.message||'인증에 실패했습니다.');setAuth(v.auth);$('authInvite').value='';applyIdentity();await nasLoad(true);applyIdentity();await syncRecords();}
+  catch(e){authMessage('인증/서버 연결 실패: '+e.message+' · 오프라인 기능은 계속 사용할 수 있습니다.')}
+  finally{$('authLogin').disabled=$('authEnroll').disabled=false}
 }
 $('authLogin').onclick=()=>doAuth('auth_login');$('authEnroll').onclick=()=>doAuth('auth_enroll');
-async function doLogout(){const a=getAuth();if(a){try{await apiJson('auth_logout')}catch(e){}}LS('wm_auth',null);authExpanded=true;$('authPin').value='';$('authInvite').value='';renderAuthUI();authMessage('로그아웃했습니다. 로컬에 아직 동기화되지 않은 기록은 기기에 남아 있습니다.')}
-$('authLogout').onclick=doLogout;$('authChange').onclick=(e)=>{e.preventDefault();e.stopPropagation();const a=getAuth(),opening=!authExpanded;if(opening){if(a&&a.name)$('authName').value=a.name;if(a&&a.car)$('authCar').value=a.car;$('authPin').value='';$('authInvite').value='';}authExpanded=opening;renderAuthUI();if(authExpanded)$('authName').focus();};
+$('authLogout').onclick=async()=>{const a=getAuth();if(!a){authMessage('로그인 상태가 아닙니다.');return}try{await apiJson('auth_logout')}catch(e){}LS('wm_auth',null);$('authEnrollRow').hidden=true;updateAuthPanel();authMessage('로그아웃했습니다. 로컬에 아직 동기화되지 않은 기록은 기기에 남아 있습니다.')};
 function queueRecord(op,entry){const q=LG('wm_outbox')||[];const a=getAuth();const uid=entry&&entry.uid?entry.uid:'';const name=(entry&&entry.name)||(a&&a.name)||$('nm').value;const car=(entry&&entry.car)||(a&&a.car)||$('car').value;if(!name||!car||name==='__new'||car==='__new')return;if(op==='upsert'&&uid){const i=q.findIndex(x=>x.op==='upsert'&&x.entry&&x.entry.uid===uid&&x.name===name&&x.car===car);if(i>=0)q.splice(i,1)}q.push({qid:makeUid(),op,uid,entry:entry?JSON.parse(JSON.stringify(entry)):null,name,car,at:Date.now()});LS('wm_outbox',q)}
 function renderRecordManager(){const box=$('recManager');if(!box)return;const a=getAuth();if(!a){box.textContent='서버 기록은 로그인 후 동기화됩니다. 이 기기의 기존 기록은 그대로 보존됩니다.';return}
   const L=(LG('log')||[]).filter(e=>e.name===a.name&&String(e.car||'')===String(a.car)).slice(-8).reverse();box.innerHTML='';
   const q=LG('wm_outbox')||[];const label=document.createElement('div');label.style.color='var(--mu)';label.textContent=`${a.name} · ${a.car} / 서버 대기 ${q.length}건`;box.appendChild(label);
   L.forEach(e=>{const row=document.createElement('div');row.className='rw';row.style.cssText='border-top:1px solid var(--bd);padding:6px 0;gap:5px';const txt=document.createElement('span');txt.style.cssText='flex:1;min-width:0;white-space:pre-wrap';txt.textContent=`${e.ts||''} · ${e.t==='move'?'이동':'원가'} · ${(e.text||'').slice(0,90)}`;const edit=document.createElement('button');edit.className='mv';edit.textContent='수정';edit.onclick=()=>{const v=prompt('기록 내용을 수정하세요.',e.text||'');if(v===null)return;e.text=v;e.updated_at=new Date().toISOString();const all=LG('log')||[];const i=all.findIndex(x=>x.uid===e.uid);if(i>=0)all[i]=e;LS('log',all);queueRecord('upsert',e);lgUI();syncRecords()};const del=document.createElement('button');del.className='mv';del.textContent='삭제';del.onclick=()=>{if(!confirm('이 기록을 삭제할까요?'))return;LS('log',(LG('log')||[]).filter(x=>x.uid!==e.uid));queueRecord('delete',{uid:e.uid});lgUI();syncRecords()};row.append(txt,edit,del);box.appendChild(row)});
 }
-let syncBusy=false,syncAgain=false;
-function sameAuth(a,b){return !!(a&&b&&a.token&&b.token&&a.token===b.token&&a.name===b.name&&String(a.car||'')===String(b.car||''))}
-async function syncRecords(){
-  const a=getAuth();
-  if(syncBusy){if(navigator.onLine&&authIsValid(a))syncAgain=true;return}
-  if(!navigator.onLine||!authIsValid(a))return;
-  const isCurrent=()=>sameAuth(a,getAuth());
-  syncBusy=true;
-  try{
-    const before=await apiJson('records_list',{},a);
-    if(!isCurrent())return;
-    const known=new Set((before.records||[]).map(e=>e.uid));
-    const local=(LG('log')||[]).filter(e=>e.name===a.name&&String(e.car||'')===String(a.car)&&e.uid&&!known.has(e.uid));
-    local.forEach(e=>queueRecord('upsert',e));
-    while(true){
-      if(!isCurrent())return;
-      const q=LG('wm_outbox')||[],i=q.findIndex(x=>x.name===a.name&&String(x.car)===String(a.car));
-      if(i<0)break;
-      const op=q[i];
-      if(op.op==='upsert')await apiJson('records_upsert',{entry:op.entry},a);
-      else if(op.op==='delete')await apiJson('records_delete',{uid:op.uid},a);
-      const latest=LG('wm_outbox')||[],removeIndex=latest.findIndex(x=>x.qid===op.qid);
-      if(removeIndex>=0){latest.splice(removeIndex,1);LS('wm_outbox',latest)}
-      if(!isCurrent())return
-    }
-    if(!isCurrent())return;
-    const j=await apiJson('records_list',{},a);
-    if(!isCurrent())return;
-    const all=LG('log')||[],mine=all.filter(e=>e.name===a.name&&String(e.car||'')===String(a.car));
-    const map=new Map(mine.filter(e=>e.uid).map(e=>[e.uid,e]));
-    (j.records||[]).forEach(e=>{if(!map.has(e.uid))map.set(e.uid,e)});
-    const other=all.filter(e=>!(e.name===a.name&&String(e.car||'')===String(a.car)));
-    LS('log',other.concat([...map.values()]));lgUI();
-    if(isCurrent())authMessage(`인증됨: ${a.name} · ${a.car} / 서버 동기화 완료 (${(j.records||[]).length}건)`);
-  }catch(e){if(isCurrent())authMessage('서버 연결이 안 되어 로컬에 보관 중입니다. 연결되면 다시 동기화합니다. '+e.message)}
-  finally{
-    syncBusy=false;
-    if(syncAgain){syncAgain=false;if(navigator.onLine&&authIsValid(getAuth()))void syncRecords()}
-  }
-}
+let syncBusy=false;
+async function syncRecords(){if(syncBusy||!navigator.onLine||!getAuth())return;syncBusy=true;try{
+  const a=getAuth(),before=await apiJson('records_list'),known=new Set((before.records||[]).map(e=>e.uid));
+  const local=(LG('log')||[]).filter(e=>e.name===a.name&&String(e.car||'')===String(a.car)&&e.uid&&!known.has(e.uid));
+  local.forEach(e=>queueRecord('upsert',e));
+  let q=LG('wm_outbox')||[];while(true){const i=q.findIndex(x=>x.name===a.name&&String(x.car)===String(a.car));if(i<0)break;const op=q[i];if(op.op==='upsert')await apiJson('records_upsert',{entry:op.entry});else if(op.op==='delete')await apiJson('records_delete',{uid:op.uid});q.splice(i,1);LS('wm_outbox',q)}
+  const j=await apiJson('records_list');const all=LG('log')||[];const mine=all.filter(e=>e.name===getAuth().name&&String(e.car||'')===String(getAuth().car));const map=new Map(mine.filter(e=>e.uid).map(e=>[e.uid,e]));
+  (j.records||[]).forEach(e=>{if(!map.has(e.uid))map.set(e.uid,e)});const other=all.filter(e=>!(e.name===getAuth().name&&String(e.car||'')===String(getAuth().car)));LS('log',other.concat([...map.values()]));lgUI();authMessage(`로그인 확인됨 · ${getAuth().name} · ${getAuth().car} · 서버 동기화 완료 (${(j.records||[]).length}건)`);
+ }catch(e){authMessage('서버 연결이 안 되어 로컬에 보관 중입니다. 연결되면 다시 동기화합니다. '+e.message)}finally{syncBusy=false}}
 window.addEventListener('online',()=>{syncRecords();if(getAuth())nasLoad(true)});
 async function nasLoad(silent=false){
   if(!navigator.onLine){nasShow('오프라인입니다. 마지막으로 내려받은 자료로 작업할 수 있습니다.');return}
@@ -745,8 +897,7 @@ enOpts('복귀하겠습니다.');
 const saved=LG('db2');if(saved&&Object.keys(saved).length){load(saved,LG('dbName')||'',true);
   const r0=(saved[Object.keys(saved)[0]].rows||[])[0];if(r0&&!('cm' in r0)){OLDW=' ⚠ 새 기능(원흥 상차·화물)을 쓰려면 엑셀을 다시 불러오세요';fiAge()}}
 try{localStorage.removeItem('nas')}catch(e){}
-const savedAuth=getAuth();if(savedAuth){$('authName').value=savedAuth.name||'';$('authCar').value=savedAuth.car||'';if(authIsValid(savedAuth)){authMessage(`저장된 인증: ${savedAuth.name} · ${savedAuth.car}`);applyIdentity();if(navigator.onLine){nasLoad(true);syncRecords()}}else authMessage('로그인 시간이 만료되었습니다. PIN으로 다시 로그인하세요. 로컬 작업은 계속 가능합니다.')}else if(navigator.onLine)nasShow('로그인 후 NAS에서 최신 업무자료를 불러올 수 있습니다.');else nasShow('오프라인입니다. 마지막으로 내려받은 자료를 사용합니다.');renderAuthUI();
+const savedAuth=getAuth();if(savedAuth){$('authName').value=savedAuth.name||'';$('authCar').value=savedAuth.car||'';if(savedAuth.expires_at&&Date.parse(savedAuth.expires_at)>Date.now()){authMessage(`로그인 확인됨 · ${savedAuth.name} · ${savedAuth.car}`);applyIdentity();if(navigator.onLine){nasLoad(true);syncRecords()}}else authMessage('로그인 시간이 만료되었습니다. PIN으로 다시 로그인하세요. 로컬 작업은 계속 가능합니다.')}else if(navigator.onLine)nasShow('로그인 후 NAS에서 최신 업무자료를 불러올 수 있습니다.');else nasShow('오프라인입니다. 마지막으로 내려받은 자료를 사용합니다.');
 const lk=LG('km');if(lk)$('km').placeholder='지난번 '+lk;
-applyQueryOffset(0);
 tab(LG('tab')===2?2:1);
 </script></body></html>
