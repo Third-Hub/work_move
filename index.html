@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>업무이동 문구 v2.3.1</title>
+<title>업무이동 문구 v2.3.2</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2b6df6">
 <link rel="icon" href="icon-192.png">
@@ -153,7 +153,7 @@ textarea{min-height:90px}#out{min-height:70px;overflow:hidden;resize:none}.rw{di
 .profileRow #xr{flex:1.24 1 0}
 
 </style></head><body>
-<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><b>업무이동 문구</b><span style="color:var(--mu);font-size:13px">v2.3.1</span></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><b>업무이동 문구</b><span style="color:var(--mu);font-size:13px">v2.3.2</span></div>
 <button id="inst" class="s" hidden style="margin-bottom:8px">📲 홈 화면에 앱으로 설치</button>
 <div id="authActions"><span id="authCompactStatus">로그인 필요</span><button class="s" id="authLogout" type="button" hidden>로그아웃</button></div>
 <div class="c" id="authPanel">
@@ -183,7 +183,7 @@ textarea{min-height:90px}#out{min-height:70px;overflow:hidden;resize:none}.rw{di
 </div>
 
 <div class="c"><h2>4. 문구 (아래 칸은 직접 수정도 가능)</h2>
-<div class="r"><input id="org" placeholder="완료한 곳 (비우면 문구만)" style="flex:1;min-width:0"><select id="deliveryType" aria-label="납품 유형" style="flex:0 0 110px;width:110px"><option>납품</option><option>설치</option><option>일부 설치</option><option>회수</option><option>전달</option><option>AS</option></select><select id="completionStatus" aria-label="완료 상태" style="flex:0 0 90px"><option>완료</option></select></div>
+<div class="r"><input id="org" placeholder="완료한 곳 (비우면 문구만)" style="flex:1;min-width:0"><select id="deliveryType" aria-label="납품 유형" style="flex:0 0 110px;width:110px"><option>없음</option><option>납품</option><option>설치</option><option>일부 설치</option><option>회수</option><option>전달</option><option>AS</option></select><select id="completionStatus" aria-label="완료 상태" style="flex:0 0 90px"><option>완료</option></select></div>
 <div class="sg" id="cat"></div>
 <select id="en" style="margin-bottom:8px"></select>
 <div id="etw" hidden style="margin-bottom:8px"><div class="r"><button class="s" id="em">−10분</button><input type="time" id="eta"><button class="s" id="ep">+10분</button></div>
@@ -224,7 +224,7 @@ textarea{min-height:90px}#out{min-height:70px;overflow:hidden;resize:none}.rw{di
 <div id="pw" style="font-size:12px;color:var(--mu);margin-top:6px"></div>
 <button class="s" id="ld" style="margin-top:8px;font-size:13px;padding:6px">내보낸 기록 지우기</button></details>
 <details class="c"><summary style="cursor:pointer;color:var(--mu);font-size:13px">변경 내역</summary><div style="font-size:13px;color:var(--mu);margin-top:6px">
-<b>v2.3.1</b> 문구 입력 칸 높이 자동 조절, 납품 유형 선택 칸 폭 축소<br><b>v2.3</b> PHP 컨테이너의 NAS HTTPS(TCP 15001) 접근 허용 및 부팅 시 자동 등록 스크립트 적용(재부팅 후 확인 예정)<br>
+<b>v2.3.2</b> 납품 유형에 없음 추가, 유형 없이 완료 문구 생성<br><b>v2.3.1</b> 문구 입력 칸 높이 자동 조절, 납품 유형 선택 칸 폭 축소<br><b>v2.3</b> PHP 컨테이너의 NAS HTTPS(TCP 15001) 접근 허용 및 부팅 시 자동 등록 스크립트 적용(재부팅 후 확인 예정)<br>
 <b>v2.2.1</b> 인증 화면 간소화: 계정변경 제거, 로그인·로그아웃 화면 정리 및 로그인 시 인증 영역 숨김<br>
 <b>v2.2</b> 원가산정 날짜 기본값을 다음 영업일로 자동 설정(주말 및 엑셀 공휴일 시트 반영)<br>
 <b>v2.1</b> GitHub Pages 배포, NAS PIN 인증, 사용자별 JSON 기록 동기화 및 오프라인 대기열 추가<br>
@@ -386,7 +386,7 @@ function fillCar(sel){
 }
 function guess(t,e){return /회수/.test(t)?'회수 완료':/일부 설치/.test(t)?'일부 설치 완료':/설치/.test(t)?'설치 완료':/전달/.test(t)?'전달 완료':/^AS/.test(e||'')?'AS 완료':'납품 완료'}
 function setDeliveryType(old){const v=String(old||'');$('deliveryType').value=/^일부 설치/.test(v)?'일부 설치':/^설치/.test(v)?'설치':/^회수/.test(v)?'회수':/^전달/.test(v)?'전달':/^AS/.test(v)?'AS':'납품'}
-function legacyStatus(){return `${$('deliveryType').value} ${$('completionStatus').value}`}
+function legacyStatus(){return $('deliveryType').value==='없음'?$('completionStatus').value:`${$('deliveryType').value} ${$('completionStatus').value}`}
 function onName(){
   const name=$('nm').value;LS('me',name);
   const rows=cur().rows.filter(r=>r.p.includes(name));
