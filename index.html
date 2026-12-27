@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>업무이동 문구 v2.3</title>
+<title>업무이동 문구 v2.3.1</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2b6df6">
 <link rel="icon" href="icon-192.png">
@@ -21,7 +21,7 @@ button{background:var(--ac);color:#fff;border:0;font-weight:600}button.s{backgro
 .st{display:block;padding:10px;border:1px solid var(--bd);border-radius:8px;margin-bottom:6px;cursor:pointer}
 .st.on{border-color:var(--ac);outline:2px solid var(--ac)}.st small{display:block;color:var(--mu)}
 .chip{display:inline-block;width:auto;margin:0 6px 6px 0;padding:6px 12px;border-radius:99px;background:var(--bg);color:var(--fg);border:1px solid var(--ac)}
-textarea{min-height:90px}#out{min-height:70px}.rw{display:flex;justify-content:space-between;gap:6px;align-items:center}.hl{border-color:var(--ac)!important;color:var(--ac)!important}.mv{width:auto;padding:4px 10px;display:inline-block;margin:6px 6px 0 0;font-size:14px;background:var(--bg);color:var(--fg);border:1px solid var(--bd)}#m{color:var(--mu);font-size:13px}
+textarea{min-height:90px}#out{min-height:70px;overflow:hidden;resize:none}.rw{display:flex;justify-content:space-between;gap:6px;align-items:center}.hl{border-color:var(--ac)!important;color:var(--ac)!important}.mv{width:auto;padding:4px 10px;display:inline-block;margin:6px 6px 0 0;font-size:14px;background:var(--bg);color:var(--fg);border:1px solid var(--bd)}#m{color:var(--mu);font-size:13px}
 .tabs{display:flex;gap:6px;position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0;margin-bottom:6px}
 .tabs button{background:var(--card);color:var(--fg);border:1px solid var(--bd)}.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 .sg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.sg button{width:auto;flex:1;min-width:80px;background:var(--card);color:var(--fg);border:1px solid var(--bd);padding:8px 6px;font-size:14px}.sg button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
@@ -153,7 +153,7 @@ textarea{min-height:90px}#out{min-height:70px}.rw{display:flex;justify-content:s
 .profileRow #xr{flex:1.24 1 0}
 
 </style></head><body>
-<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><b>업무이동 문구</b><span style="color:var(--mu);font-size:13px">v2.3</span></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><b>업무이동 문구</b><span style="color:var(--mu);font-size:13px">v2.3.1</span></div>
 <button id="inst" class="s" hidden style="margin-bottom:8px">📲 홈 화면에 앱으로 설치</button>
 <div id="authActions"><span id="authCompactStatus">로그인 필요</span><button class="s" id="authLogout" type="button" hidden>로그아웃</button></div>
 <div class="c" id="authPanel">
@@ -183,7 +183,7 @@ textarea{min-height:90px}#out{min-height:70px}.rw{display:flex;justify-content:s
 </div>
 
 <div class="c"><h2>4. 문구 (아래 칸은 직접 수정도 가능)</h2>
-<div class="r"><input id="org" placeholder="완료한 곳 (비우면 문구만)"><select id="deliveryType" aria-label="납품 유형" style="flex:1"><option>납품</option><option>설치</option><option>일부 설치</option><option>회수</option><option>전달</option><option>AS</option></select><select id="completionStatus" aria-label="완료 상태" style="flex:0 0 90px"><option>완료</option></select></div>
+<div class="r"><input id="org" placeholder="완료한 곳 (비우면 문구만)" style="flex:1;min-width:0"><select id="deliveryType" aria-label="납품 유형" style="flex:0 0 110px;width:110px"><option>납품</option><option>설치</option><option>일부 설치</option><option>회수</option><option>전달</option><option>AS</option></select><select id="completionStatus" aria-label="완료 상태" style="flex:0 0 90px"><option>완료</option></select></div>
 <div class="sg" id="cat"></div>
 <select id="en" style="margin-bottom:8px"></select>
 <div id="etw" hidden style="margin-bottom:8px"><div class="r"><button class="s" id="em">−10분</button><input type="time" id="eta"><button class="s" id="ep">+10분</button></div>
@@ -224,7 +224,7 @@ textarea{min-height:90px}#out{min-height:70px}.rw{display:flex;justify-content:s
 <div id="pw" style="font-size:12px;color:var(--mu);margin-top:6px"></div>
 <button class="s" id="ld" style="margin-top:8px;font-size:13px;padding:6px">내보낸 기록 지우기</button></details>
 <details class="c"><summary style="cursor:pointer;color:var(--mu);font-size:13px">변경 내역</summary><div style="font-size:13px;color:var(--mu);margin-top:6px">
-<b>v2.3</b> PHP 컨테이너의 NAS HTTPS(TCP 15001) 접근 허용 및 부팅 시 자동 등록 스크립트 적용(재부팅 후 확인 예정)<br>
+<b>v2.3.1</b> 문구 입력 칸 높이 자동 조절, 납품 유형 선택 칸 폭 축소<br><b>v2.3</b> PHP 컨테이너의 NAS HTTPS(TCP 15001) 접근 허용 및 부팅 시 자동 등록 스크립트 적용(재부팅 후 확인 예정)<br>
 <b>v2.2.1</b> 인증 화면 간소화: 계정변경 제거, 로그인·로그아웃 화면 정리 및 로그인 시 인증 영역 숨김<br>
 <b>v2.2</b> 원가산정 날짜 기본값을 다음 영업일로 자동 설정(주말 및 엑셀 공휴일 시트 반영)<br>
 <b>v2.1</b> GitHub Pages 배포, NAS PIN 인증, 사용자별 JSON 기록 동기화 및 오프라인 대기열 추가<br>
@@ -563,7 +563,7 @@ function saveKm(){const v=$('km').value.trim(),c=$('car').value;if(!/^\d+$/.test
   const h=kmh(),d=new Date(),z=x=>String(x).padStart(2,'0');
   h[c]={km:+v,d:`${d.getMonth()+1}/${d.getDate()} ${z(d.getHours())}:${z(d.getMinutes())}`};LS('kmh',h)}
 $('kc').onclick=()=>{const h=kmh();delete h[$('car').value];LS('kmh',h);chk()};
-function compose(){
+function composeCore(){
   chk();
   const tail=`-${[$('nm').value,$('nm2').value,...extraValues()].filter(x=>x&&x!=='__new').join(', ')}(${$('car').value==='__new'?'':$('car').value}-${/^\\d+$/.test($('km').value.trim())?Number($('km').value.trim()).toLocaleString('en-US'):$('km').value.trim()})`,o=$('org').value.trim(),nx=$('nx').value.trim(),en=$('en').value;
   $('cu').hidden=en!=='직접';$('etw').hidden=en!=='복귀예정';
@@ -579,6 +579,9 @@ function compose(){
   const end=en==='이동'?`${nx||'(다음 목적지)'} 이동하겠습니다.`:en==='직접'?$('cu').value.trim():en;
   $('out').value=`${o?o+' '+legacyStatus()+'. ':''}${end}\n${tail}`;
 }
+function fitOutput(){const el=$('out');el.style.height='auto';el.style.height=Math.max(70,el.scrollHeight)+'px'}
+function compose(){composeCore();fitOutput()}
+$('out').addEventListener('input',fitOutput);
 $('pickFile').onclick=()=>$('f').click();
 $('f').onchange=async e=>{const f=e.target.files[0];if(!f)return;
   try{load(parse(XLSX.read(await f.arrayBuffer(),{type:'array'})),f.name)}catch(x){$('fi').textContent='파일을 읽지 못했습니다: '+x.message}};
